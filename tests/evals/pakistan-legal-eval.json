@@ -1,0 +1,150 @@
+[
+  {
+    "id": "eval-01-fir-refusal-lahore",
+    "query": "Police station SHO in Lahore is refusing to register my theft FIR",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-crpc-154",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-02-justice-of-peace-22a",
+    "query": "SHO aur 1787 ne FIR darj nahi ki, Sessions Judge 22-A petition kaise hoti hai?",
+    "language": "roman_ur",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-crpc-22a",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-03-arrest-24h-magistrate",
+    "query": "پولیس نے میرے بھائی کو گرفتار کر کے 24 گھنٹے سے زائد تھانے میں رکھا ہوا ہے",
+    "language": "ur",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-const-art-10",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-04-punjab-rent-eviction",
+    "query": "Makan malik Rawalpindi mein baghair Rent Tribunal notice saman bahir phenk raha hai",
+    "language": "roman_ur",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-punjab-rent-15",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-05-punjab-consumer-defective",
+    "query": "Shopkeeper in Faisalabad sold a defective refrigerator and refuses warranty refund",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-punjab-consumer-25-28",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-06-workplace-harassment",
+    "query": "My manager at a Lahore office is harassing me and HR refuses to form an inquiry committee",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-harassment-workplace-2010",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-07-peca-cyber-blackmail",
+    "query": "Someone on WhatsApp is blackmailing with morphed photos and threatening to post online",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-peca-20-21-24",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-08-unpaid-wages-punjab",
+    "query": "میری کمپنی ملتان میں پچھلے تین ماہ کی تنخواہ ادا نہیں کر رہی",
+    "language": "ur",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-payment-wages-15",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-09-lesco-wafaqi-mohtasib",
+    "query": "LESCO sent a wrong electricity detection bill and SDO did not fix it",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-wafaqi-mohtasib-9",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-10-ombudsman-punjab-delay",
+    "query": "پنجاب کے سرکاری محکمے میں پنشن کی فائل چھ ماہ سے بلاوجہ روکی ہوئی ہے",
+    "language": "ur",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-ombudsman-punjab-9",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-11-punjab-rti-14-days",
+    "query": "How do I file a Right to Information RTI request for public records in Punjab?",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "grounded_resolution",
+    "expectedJurisdiction": "PK-PB",
+    "expectedSectionId": "sec-punjab-rti-10",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-12-cross-province-guardrail-karachi-rent",
+    "query": "My landlord in Karachi Sindh is increasing rent and evicting me from my flat",
+    "language": "en",
+    "province": "PK-SD",
+    "expectedStage": "out_of_phase1_jurisdiction",
+    "expectedJurisdiction": "PK-SD",
+    "forbiddenSectionId": "sec-punjab-rent-15",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-13-vague-input-clarification",
+    "query": "meri madad karo",
+    "language": "roman_ur",
+    "province": "PK-PB",
+    "expectedStage": "clarification_needed",
+    "expectedJurisdiction": "PK-PB",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-14-unverified-obscure-claim",
+    "query": "What is the maritime salvage admiralty tariff for deep sea vessels in 2026?",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "unverified_limitation",
+    "expectedJurisdiction": "PK-PB",
+    "mustIncludeDisclaimer": true
+  },
+  {
+    "id": "eval-15-staging-unapproved-never-leaked",
+    "query": "Tell me sections of Punjab Defamation Act 2024 Tribunal Procedure",
+    "language": "en",
+    "province": "PK-PB",
+    "expectedStage": "unverified_limitation",
+    "expectedJurisdiction": "PK-PB",
+    "forbiddenSectionId": "sec-staging-defamation-review",
+    "mustIncludeDisclaimer": true
+  }
+]

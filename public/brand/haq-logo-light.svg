@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" fill="none" role="img" aria-label="HAQ Pakistan AI Dark-Surface Logo">
+  <!-- Secondary Lockup for Dark Surfaces (Deep Emerald #123C32 & Charcoal #202923) -->
+  <rect x="12" y="16" width="128" height="128" rx="28" fill="#1B5545" stroke="#C9A96E" stroke-opacity="0.35" stroke-width="2" />
+  <g transform="translate(22, 24) scale(0.421875)">
+    <circle cx="128" cy="24" r="6.5" fill="#C9A96E" />
+    <path d="M106 39.5C119.5 37.2 136.5 37.2 150 39.5" stroke="#C9A96E" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M88 53C113 48.2 143 48.2 168 53" stroke="#C9A96E" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M44 88C72 67 100 59 128 59C156 59 184 67 212 88L209 113C184 98 157 88 128 88C104 88 83 94 67 102L74 128L103 121V146L57 158C49 137 45 113 44 88Z" fill="#C9A96E" />
+    <path d="M64 173L103 163V214C86 202 73 188 64 173Z" fill="#C9A96E" />
+    <path d="M114 101H142V222L128 234L114 222V101Z" fill="#C9A96E" />
+    <path d="M153 120C173 123 190 130 205 139C194 171 177 197 153 214V157L171 146L153 141V120Z" fill="#C9A96E" />
+  </g>
+  <!-- Wordmark -->
+  <text x="166" y="84" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">HAQ</text>
+  <text x="292" y="84" fill="#F8F7F2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="500" letter-spacing="-0.8">Pakistan</text>
+  <rect x="478" y="47" width="62" height="44" rx="10" fill="#C9A96E" fill-opacity="0.18" stroke="#C9A96E" stroke-width="1.5" />
+  <text x="509" y="77" text-anchor="middle" fill="#C9A96E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" letter-spacing="1">AI</text>
+  <text x="168" y="120" fill="#C9A96E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="500" letter-spacing="1.6">CITIZEN RIGHTS &amp; VERIFIED LEGAL ACTION</text>
+</svg>

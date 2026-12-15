@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-emerald-deep: #123C32;
+  --color-forest-green: #1B5545;
+  --color-muted-gold: #C9A96E;
+  --color-warm-ivory: #F8F7F2;
+  --color-charcoal: #202923;
+
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-urdu: var(--font-noto-arabic), "Noto Nastaliq Urdu", "Noto Sans Arabic", Tahoma, sans-serif;
+}
+
+:root {
+  --background: #F8F7F2;
+  --foreground: #202923;
+  --card: #FFFFFF;
+  --card-foreground: #202923;
+  --primary: #123C32;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1B5545;
+  --secondary-foreground: #FFFFFF;
+  --muted: #EFECE4;
+  --muted-foreground: #4C5850;
+  --accent: #C9A96E;
+  --accent-foreground: #123C32;
+  --destructive: #9E2A2B;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(32, 41, 35, 0.12);
+  --input: rgba(32, 41, 35, 0.18);
+  --ring: #1B5545;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  /* Native Urdu RTL Typography Overrides */
+  [dir="rtl"],
+  .font-urdu {
+    font-family: var(--font-urdu);
+    line-height: 1.92;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    line-height: 1.48;
+    letter-spacing: 0 !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1B5545;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle institutional editorial grid texture */
+.haq-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 60, 50, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 60, 50, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean A4 Legal Document Print Layout */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
