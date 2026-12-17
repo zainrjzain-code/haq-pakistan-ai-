@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   FileSignature,
   MessageSquareText,
@@ -32,35 +31,47 @@ function RightsLibraryContent() {
       : SITUATION_GUIDES.filter((g) => g.categorySlug === selectedCat);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="space-y-3">
-        <Badge variant="verified">
-          <BookOpen className="w-3.5 h-3.5" />
-          Know Your Rights Educational Library & Situation Guides
-        </Badge>
-        <h1 className="text-2xl sm:text-4xl font-bold text-[#123C32]">
-          {language === "ur"
-            ? "اپنے قانونی حقوق جانیں — عملی صورتِ حال کے مطابق رہنمائی"
-            : language === "roman_ur"
-              ? "Apnay Qanooni Huqooq Janain — Amali Rehnumai"
-              : "Know Your Rights & Situation-Based Legal Playbooks"}
-        </h1>
-        <p className="text-sm sm:text-base text-[#4C5850] max-w-3xl">
-          {language === "ur"
-            ? "مشکل قانونی الفاظ کے بغیر جانیں کہ کسی مسئلے میں آپ کا قانونی حق کیا ہے، فوری کیا کرنا چاہیے، کن غلطیوں سے بچنا چاہیے اور کس ادارے میں شکایت کرنی چاہیے۔"
-            : "Plain-language guides covering everyday disputes and fundamental citizen rights across Punjab and Federal law—with checklists of what to do immediately and what mistakes to avoid."}
-        </p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+      {/* Editorial Header with Documentary Community Library Photograph */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-8 border-b border-[#1E2420]/12">
+        <div className="lg:col-span-7 space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4D40]">
+            Know Your Rights Educational Library
+          </p>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-semibold text-[#14362D]">
+            {language === "ur"
+              ? "اپنے قانونی حقوق جانیں — عملی صورتِ حال کے مطابق رہنمائی"
+              : language === "roman_ur"
+                ? "Apnay Qanooni Huqooq Janain — Amali Rehnumai"
+                : "Citizen Rights & Situation-Based Playbooks"}
+          </h1>
+          <p className="text-sm sm:text-base text-[#525B54] max-w-2xl leading-relaxed">
+            {language === "ur"
+              ? "سادہ زبان میں جانیں کہ کسی مسئلے میں آپ کا قانونی حق کیا ہے، فوری کیا کرنا چاہیے اور کن غلطیوں سے بچنا چاہیے۔"
+              : "Plain-language guides covering everyday disputes and fundamental citizen rights across Punjab and Federal law."}
+          </p>
+        </div>
+
+        <div className="lg:col-span-5">
+          <figure className="overflow-hidden rounded-md border border-[#1E2420]/15 bg-[#F1EFE8]">
+            <img
+              src="/images/community-rights.jpg"
+              alt="Neighborhood public reading room and community library in Pakistan"
+              className="w-full aspect-[16/10] object-cover"
+            />
+          </figure>
+        </div>
       </div>
 
-      {/* Category Filter Pills */}
+      {/* Category Filter Tabs */}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setSelectedCat("all")}
-          className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+          className={`px-3.5 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
             selectedCat === "all"
-              ? "bg-[#123C32] text-white"
-              : "bg-white border border-[#202923]/15 text-[#202923] hover:bg-[#EFECE4]"
+              ? "bg-[#14362D] text-white"
+              : "bg-white border border-[#1E2420]/15 text-[#1E2420] hover:border-[#14362D]"
           }`}
         >
           {language === "ur" ? "تمام شعبے" : "All Categories"}
@@ -70,10 +81,10 @@ function RightsLibraryContent() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCat(cat.slug)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
               selectedCat === cat.slug
-                ? "bg-[#123C32] text-white"
-                : "bg-white border border-[#202923]/15 text-[#202923] hover:bg-[#EFECE4]"
+                ? "bg-[#14362D] text-white"
+                : "bg-white border border-[#1E2420]/15 text-[#1E2420] hover:border-[#14362D]"
             }`}
           >
             {cat.title[language]}
@@ -81,22 +92,22 @@ function RightsLibraryContent() {
         ))}
       </div>
 
-      {/* Situation Playbooks */}
+      {/* Editorial Situation Playbooks */}
       {filteredGuides.length === 0 ? (
-        <div className="rounded-2xl bg-white border border-[#202923]/10 p-8 text-center space-y-3">
-          <p className="text-sm text-[#4C5850]">
-            No standalone playbook filtered here yet—explore verified statutes or ask Haq AI directly.
+        <div className="rounded-md bg-white border border-[#1E2420]/12 p-8 text-center space-y-3">
+          <p className="text-sm text-[#525B54]">
+            No standalone playbook filtered here yet—explore verified statutes or seek guided help directly.
           </p>
           <Link
             href="/ask"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#14362D] text-white text-xs font-semibold"
           >
-            <span>Ask Haq AI</span>
+            <span>Seek Guided Help</span>
             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
           </Link>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-8">
           {filteredGuides.map((guide) => {
             const linkedLaws = approvedSections.filter((s) =>
               guide.sectionIds.includes(s.id)
@@ -105,27 +116,23 @@ function RightsLibraryContent() {
               <article
                 key={guide.id}
                 id={guide.slug}
-                className="rounded-2xl bg-white border border-[#202923]/12 p-6 sm:p-8 space-y-6 shadow-xs"
+                className="rounded-md bg-white border border-[#1E2420]/15 p-6 sm:p-8 space-y-6"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-[#202923]/10">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge
-                        variant={
-                          guide.jurisdictionCode === "PK-FED"
-                            ? "federal"
-                            : "punjab"
-                        }
-                      >
-                        {guide.jurisdictionCode === "PK-FED"
-                          ? "Federal Law (Applies Nationwide)"
-                          : "Punjab Provincial Statute (Punjab Only)"}
-                      </Badge>
-                    </div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#123C32]">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#1E2420]/12">
+                  <div className="space-y-2 max-w-2xl">
+                    <Badge
+                      variant={
+                        guide.jurisdictionCode === "PK-FED" ? "federal" : "punjab"
+                      }
+                    >
+                      {guide.jurisdictionCode === "PK-FED"
+                        ? "Federal Law (Applies Nationwide)"
+                        : "Punjab Provincial Statute (Punjab Only)"}
+                    </Badge>
+                    <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#14362D]">
                       {guide.title[language]}
                     </h2>
-                    <p className="text-sm text-[#4C5850]">
+                    <p className="text-sm text-[#525B54] leading-relaxed">
                       {guide.whenApplies[language]}
                     </p>
                   </div>
@@ -133,14 +140,14 @@ function RightsLibraryContent() {
                   <div className="flex flex-wrap gap-2 shrink-0">
                     <Link
                       href={`/ask?q=${encodeURIComponent(guide.title[language])}`}
-                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 text-xs font-semibold text-[#123C32] hover:border-[#123C32]"
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded bg-[#FAF8F3] border border-[#1E2420]/20 text-xs font-semibold text-[#14362D] hover:border-[#14362D]"
                     >
                       <MessageSquareText className="w-3.5 h-3.5" />
-                      <span>{language === "ur" ? "سوال پوچھیں" : "Ask Haq AI"}</span>
+                      <span>{language === "ur" ? "سوال پوچھیں" : "Guided Help"}</span>
                     </Link>
                     <Link
                       href={`/complaints?template=${guide.recommendedTemplateType}`}
-                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#123C32] text-white text-xs font-semibold hover:bg-[#1B5545]"
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded bg-[#14362D] text-white text-xs font-semibold hover:bg-[#1D4D40]"
                     >
                       <FileSignature className="w-3.5 h-3.5" />
                       <span>
@@ -151,21 +158,20 @@ function RightsLibraryContent() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Immediate Do List */}
-                  <div className="rounded-xl bg-[#F8F7F2] p-5 space-y-3 border border-[#1B5545]/20">
-                    <h3 className="text-sm font-bold text-[#123C32] flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#1B5545]" />
+                  <div className="rounded bg-[#FAF8F3] p-5 space-y-3 border border-[#1D4D40]/20">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#14362D] flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#1D4D40]" />
                       <span>
                         {language === "ur"
-                          ? "فوری عملی اقدامات (کیا کریں)"
-                          : "What To Do Step-by-Step"}
+                          ? "فوری عملی اقدامات"
+                          : "Step-by-Step Actions"}
                       </span>
                     </h3>
-                    <ol className="space-y-2.5 text-sm text-[#202923]">
+                    <ol className="space-y-2.5 text-sm text-[#1E2420]">
                       {guide.immediateDoList.map((item, idx) => (
                         <li key={item.en} className="flex items-start gap-2.5">
-                          <span className="w-5 h-5 rounded-full bg-[#123C32] text-[#C9A96E] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
-                            {idx + 1}
+                          <span className="font-bold text-[#14362D] tabular-nums shrink-0">
+                            {String(idx + 1).padStart(2, "0")}.
                           </span>
                           <span>{item[language]}</span>
                         </li>
@@ -173,20 +179,19 @@ function RightsLibraryContent() {
                     </ol>
                   </div>
 
-                  {/* Mistakes to Avoid */}
-                  <div className="rounded-xl bg-[#FEF6EC] p-5 space-y-3 border border-[#9A5B13]/20">
-                    <h3 className="text-sm font-bold text-[#9A5B13] flex items-center gap-2">
+                  <div className="rounded bg-[#FEF7EC] p-5 space-y-3 border border-[#8F5310]/20">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#8F5310] flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4" />
                       <span>
                         {language === "ur"
-                          ? "ان غلطیوں سے ہرگز بچیں"
-                          : "Critical Mistakes to Avoid"}
+                          ? "ان غلطیوں سے بچیں"
+                          : "Mistakes to Avoid"}
                       </span>
                     </h3>
-                    <ul className="space-y-2.5 text-sm text-[#202923]">
+                    <ul className="space-y-2.5 text-sm text-[#1E2420]">
                       {guide.avoidList.map((item) => (
                         <li key={item.en} className="flex items-start gap-2">
-                          <span className="text-[#9A5B13] font-bold">•</span>
+                          <span className="text-[#8F5310] font-bold">•</span>
                           <span>{item[language]}</span>
                         </li>
                       ))}
@@ -194,10 +199,9 @@ function RightsLibraryContent() {
                   </div>
                 </div>
 
-                {/* Linked Verified Laws */}
                 {linkedLaws.length > 0 && (
                   <div className="pt-2">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#4C5850] mb-2.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#525B54] mb-2">
                       Backing Verified Statutes
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -205,7 +209,7 @@ function RightsLibraryContent() {
                         <Link
                           key={law.id}
                           href={`/laws?q=${encodeURIComponent(law.sectionNumber)}`}
-                          className="text-xs px-3 py-1.5 rounded-lg bg-[#F8F7F2] border border-[#C9A96E]/50 text-[#123C32] font-medium hover:bg-[#EFECE4]"
+                          className="text-xs px-3 py-1 rounded bg-[#FAF8F3] border border-[#B08D57]/50 text-[#14362D] font-medium hover:bg-[#F1EFE8]"
                         >
                           {language === "ur" ? law.lawTitleUr : law.shortTitle} —{" "}
                           <bdi>{law.sectionNumber}</bdi>

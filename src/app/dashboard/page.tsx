@@ -72,18 +72,18 @@ export default function CitizenDashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#202923]/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1E2420]/10">
         <div>
           <Badge variant="verified">
             <FolderKanban className="w-3.5 h-3.5" />
             Private Citizen Workspace • Owner-Isolated Records
           </Badge>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#123C32] mt-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14362D] mt-2">
             {language === "ur"
               ? "میرے محفوظ کیسز، ادارے اور پرائیویسی کنٹرول"
               : "My Saved Cases, Authorities & Privacy Control"}
           </h1>
-          <p className="text-xs text-[#4C5850] mt-1">
+          <p className="text-xs text-[#525B54] mt-1">
             {actorEmail
               ? `Signed in via Supabase Auth as ${actorEmail}`
               : "Active Protected Guest Workspace (Sign in anytime to sync across devices)"}
@@ -92,7 +92,7 @@ export default function CitizenDashboardPage() {
 
         <Link
           href="/ask"
-          className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#123C32] text-white text-sm font-semibold hover:bg-[#1B5545]"
+          className="inline-flex items-center gap-2 h-11 px-5 rounded bg-[#14362D] text-white text-sm font-semibold hover:bg-[#1D4D40]"
         >
           <PlusCircle className="w-4 h-4" />
           <span>{language === "ur" ? "نیا کیس شروع کریں" : "New Legal Guidance"}</span>
@@ -102,7 +102,7 @@ export default function CitizenDashboardPage() {
       {statusNotice && (
         <div
           role="status"
-          className="rounded-xl bg-[#123C32] text-white px-4 py-3 text-sm"
+          className="rounded bg-[#14362D] text-white px-4 py-3 text-sm"
         >
           {statusNotice}
         </div>
@@ -110,16 +110,16 @@ export default function CitizenDashboardPage() {
 
       {/* Saved Cases & Next Steps Tracker */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-[#123C32]">
+        <h2 className="text-lg font-bold text-[#14362D]">
           Saved Cases & Suggested Next Steps ({cases.length})
         </h2>
 
         {cases.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-[#202923]/12 p-10 text-center space-y-3">
-            <p className="font-semibold text-[#123C32]">
+          <div className="rounded-md bg-white border border-[#1E2420]/12 p-10 text-center space-y-3">
+            <p className="font-semibold text-[#14362D]">
               No saved cases yet.
             </p>
-            <p className="text-xs text-[#4C5850] max-w-md mx-auto">
+            <p className="text-xs text-[#525B54] max-w-md mx-auto">
               Use Ask Haq AI to analyze a dispute and click &ldquo;Save Case&rdquo; to track your evidence, complaint submissions, and escalation deadlines here.
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function CitizenDashboardPage() {
             {cases.map((c) => (
               <div
                 key={c.id}
-                className="rounded-2xl bg-white border border-[#202923]/12 p-6 space-y-4"
+                className="rounded-md bg-white border border-[#1E2420]/12 p-6 space-y-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant="punjab">
@@ -136,14 +136,14 @@ export default function CitizenDashboardPage() {
                   </Badge>
                   <Badge variant="verified">{c.status.replace("_", " ")}</Badge>
                 </div>
-                <h3 className="font-bold text-[#123C32] text-base">{c.title}</h3>
-                <p className="text-xs text-[#4C5850] bg-[#F8F7F2] p-3 rounded-xl">
+                <h3 className="font-bold text-[#14362D] text-base">{c.title}</h3>
+                <p className="text-xs text-[#525B54] bg-[#FAF8F3] p-3 rounded">
                   {c.factsSummaryUser}
                 </p>
 
                 {c.actions.length > 0 && (
                   <div className="space-y-2">
-                    <p className="text-xs font-bold text-[#123C32]">
+                    <p className="text-xs font-bold text-[#14362D]">
                       Action Checklist
                     </p>
                     {c.actions.map((act) => (
@@ -151,18 +151,18 @@ export default function CitizenDashboardPage() {
                         key={act.id}
                         type="button"
                         onClick={() => void handleToggleStep(c.id, act.id)}
-                        className="w-full text-start flex items-start gap-2.5 text-xs p-2 rounded-lg hover:bg-[#F8F7F2] cursor-pointer"
+                        className="w-full text-start flex items-start gap-2.5 text-xs p-2 rounded-lg hover:bg-[#FAF8F3] cursor-pointer"
                       >
                         {act.isCompleted ? (
-                          <CheckSquare className="w-4 h-4 text-[#1B5545] shrink-0 mt-0.5" />
+                          <CheckSquare className="w-4 h-4 text-[#1D4D40] shrink-0 mt-0.5" />
                         ) : (
-                          <Square className="w-4 h-4 text-[#4C5850] shrink-0 mt-0.5" />
+                          <Square className="w-4 h-4 text-[#525B54] shrink-0 mt-0.5" />
                         )}
                         <span
                           className={
                             act.isCompleted
-                              ? "line-through text-[#4C5850]"
-                              : "text-[#202923]"
+                              ? "line-through text-[#525B54]"
+                              : "text-[#1E2420]"
                           }
                         >
                           {act.title}
@@ -179,13 +179,13 @@ export default function CitizenDashboardPage() {
 
       {/* Saved Authorities */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#123C32]">
+        <h2 className="text-lg font-bold text-[#14362D]">
           Bookmarked Government Authorities ({savedAuthorities.length})
         </h2>
         {savedAuthorities.length === 0 ? (
-          <p className="text-xs text-[#4C5850]">
+          <p className="text-xs text-[#525B54]">
             Bookmark relevant offices from the{" "}
-            <Link href="/authorities" className="text-[#123C32] underline font-semibold">
+            <Link href="/authorities" className="text-[#14362D] underline font-semibold">
               Authority & Helpline Directory
             </Link>{" "}
             for quick access.
@@ -195,11 +195,11 @@ export default function CitizenDashboardPage() {
             {savedAuthorities.map((a) => (
               <div
                 key={a.id}
-                className="rounded-xl bg-white border border-[#202923]/12 p-4 space-y-1.5"
+                className="rounded bg-white border border-[#1E2420]/12 p-4 space-y-1.5"
               >
-                <p className="font-bold text-sm text-[#123C32]">{a.nameEn}</p>
+                <p className="font-bold text-sm text-[#14362D]">{a.nameEn}</p>
                 {a.contacts[0]?.helplineNumber && (
-                  <p className="text-xs font-semibold text-[#1B5545]">
+                  <p className="text-xs font-semibold text-[#1D4D40]">
                     Helpline: <bdi>{a.contacts[0].helplineNumber}</bdi>
                   </p>
                 )}
@@ -210,14 +210,14 @@ export default function CitizenDashboardPage() {
       </section>
 
       {/* Module 17: User Account & Right-to-Delete Private Data */}
-      <section className="rounded-2xl bg-[#FEF6F6] border border-[#9E2A2B]/25 p-6 space-y-3">
-        <div className="flex items-center gap-2 text-[#9E2A2B]">
+      <section className="rounded-md bg-[#FEF6F6] border border-[#962626]/25 p-6 space-y-3">
+        <div className="flex items-center gap-2 text-[#962626]">
           <ShieldAlert className="w-5 h-5" />
           <h2 className="font-bold text-base">
             Privacy & One-Click Data Erasure (Right to Delete)
           </h2>
         </div>
-        <p className="text-xs text-[#202923]/85 max-w-2xl leading-relaxed">
+        <p className="text-xs text-[#1E2420]/85 max-w-2xl leading-relaxed">
           Legal disputes contain sensitive personal details. You can permanently purge all saved cases, action checklists, uploaded private documents, and bookmarked authorities associated with your account/session at any time.
         </p>
 

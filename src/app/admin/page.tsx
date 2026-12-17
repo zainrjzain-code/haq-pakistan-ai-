@@ -113,16 +113,16 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#202923]/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#1E2420]/10">
         <div>
           <Badge variant="verified">
             <ShieldCheck className="w-3.5 h-3.5" />
             Human-in-the-Loop Legal Governance • AI Cannot Self-Publish
           </Badge>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#123C32] mt-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14362D] mt-2">
             Admin Legal Content Verification & Audit Dashboard
           </h1>
-          <p className="text-xs text-[#4C5850] mt-1">
+          <p className="text-xs text-[#525B54] mt-1">
             Active Role:{" "}
             <strong>
               {data?.actor.roles.join(", ") ?? "citizen (read-only audit preview)"}
@@ -134,16 +134,16 @@ export default function AdminDashboardPage() {
         {!data?.actor.isStaff && (
           <Link
             href="/auth"
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#123C32] text-white text-xs font-semibold"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded bg-[#14362D] text-white text-xs font-semibold"
           >
-            <Lock className="w-3.5 h-3.5 text-[#C9A96E]" />
+            <Lock className="w-3.5 h-3.5 text-[#B08D57]" />
             <span>Sign In as Legal Reviewer to Approve Records</span>
           </Link>
         )}
       </div>
 
       {actionAlert && (
-        <div role="status" className="rounded-xl bg-[#123C32] text-white px-4 py-3 text-xs">
+        <div role="status" className="rounded bg-[#14362D] text-white px-4 py-3 text-xs">
           {actionAlert}
         </div>
       )}
@@ -151,7 +151,7 @@ export default function AdminDashboardPage() {
       {errorAlert && (
         <div
           role="alert"
-          className="rounded-xl bg-[#FEF6F6] border border-[#9E2A2B]/30 text-[#9E2A2B] px-4 py-3 text-xs font-medium"
+          className="rounded bg-[#FEF6F6] border border-[#962626]/30 text-[#962626] px-4 py-3 text-xs font-medium"
         >
           {errorAlert}
         </div>
@@ -159,33 +159,33 @@ export default function AdminDashboardPage() {
 
       {/* Real Operational Counters (Computed Live from Actual Records — Zero Dummy Stats!) */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="rounded-2xl bg-white border border-[#202923]/12 p-4">
-          <span className="text-xs text-[#4C5850]">Approved Laws/Sections</span>
-          <p className="text-2xl font-bold text-[#123C32] tabular-nums mt-1">
+        <div className="rounded-md bg-white border border-[#1E2420]/12 p-4">
+          <span className="text-xs text-[#525B54]">Approved Laws/Sections</span>
+          <p className="text-2xl font-bold text-[#14362D] tabular-nums mt-1">
             {approvedCount}
           </p>
         </div>
-        <div className="rounded-2xl bg-white border border-[#202923]/12 p-4">
-          <span className="text-xs text-[#4C5850]">Pending Human Approval</span>
-          <p className="text-2xl font-bold text-[#9A5B13] tabular-nums mt-1">
+        <div className="rounded-md bg-white border border-[#1E2420]/12 p-4">
+          <span className="text-xs text-[#525B54]">Pending Human Approval</span>
+          <p className="text-2xl font-bold text-[#8F5310] tabular-nums mt-1">
             {pendingSections.length}
           </p>
         </div>
-        <div className="rounded-2xl bg-white border border-[#202923]/12 p-4">
-          <span className="text-xs text-[#4C5850]">Outdated Alerts (&gt;180d)</span>
-          <p className="text-2xl font-bold text-[#9E2A2B] tabular-nums mt-1">
+        <div className="rounded-md bg-white border border-[#1E2420]/12 p-4">
+          <span className="text-xs text-[#525B54]">Outdated Alerts (&gt;180d)</span>
+          <p className="text-2xl font-bold text-[#962626] tabular-nums mt-1">
             {data?.snapshot.outdatedAlerts.length ?? 0}
           </p>
         </div>
-        <div className="rounded-2xl bg-white border border-[#202923]/12 p-4">
-          <span className="text-xs text-[#4C5850]">Verified Authorities & Helplines</span>
-          <p className="text-2xl font-bold text-[#123C32] tabular-nums mt-1">
+        <div className="rounded-md bg-white border border-[#1E2420]/12 p-4">
+          <span className="text-xs text-[#525B54]">Verified Authorities & Helplines</span>
+          <p className="text-2xl font-bold text-[#14362D] tabular-nums mt-1">
             {authoritiesCount}
           </p>
         </div>
-        <div className="rounded-2xl bg-white border border-[#202923]/12 p-4">
-          <span className="text-xs text-[#4C5850]">Procedures & Fee Records</span>
-          <p className="text-2xl font-bold text-[#123C32] tabular-nums mt-1">
+        <div className="rounded-md bg-white border border-[#1E2420]/12 p-4">
+          <span className="text-xs text-[#525B54]">Procedures & Fee Records</span>
+          <p className="text-2xl font-bold text-[#14362D] tabular-nums mt-1">
             {COMPLAINT_PROCEDURES.length}
           </p>
         </div>
@@ -193,20 +193,20 @@ export default function AdminDashboardPage() {
 
       {/* Pending Legal Verification Queue */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-[#123C32] flex items-center gap-2">
-          <ClipboardCheck className="w-5 h-5 text-[#1B5545]" />
+        <h2 className="text-lg font-bold text-[#14362D] flex items-center gap-2">
+          <ClipboardCheck className="w-5 h-5 text-[#1D4D40]" />
           <span>Staging Queue — Awaiting Human Legal Reviewer Approval</span>
         </h2>
 
         {pendingSections.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-[#202923]/12 p-6 text-xs text-[#4C5850]">
+          <div className="rounded-md bg-white border border-[#1E2420]/12 p-6 text-xs text-[#525B54]">
             All staged statutory sections have been reviewed.
           </div>
         ) : (
           pendingSections.map((sec) => (
             <div
               key={sec.id}
-              className="rounded-2xl bg-white border border-[#C9A96E]/60 p-6 space-y-4"
+              className="rounded-md bg-white border border-[#B08D57]/60 p-6 space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -217,7 +217,7 @@ export default function AdminDashboardPage() {
                   href={sec.officialSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-[#123C32] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-[#14362D] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Verify Official Gazette / Portal</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -225,10 +225,10 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <h3 className="font-bold text-[#123C32] text-base">
+                <h3 className="font-bold text-[#14362D] text-base">
                   {sec.lawTitleEn} — {sec.sectionNumber}
                 </h3>
-                <p className="text-xs text-[#4C5850] mt-1">{sec.verbatimExcerptEn}</p>
+                <p className="text-xs text-[#525B54] mt-1">{sec.verbatimExcerptEn}</p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2.5">
@@ -242,7 +242,7 @@ export default function AdminDashboardPage() {
                     }))
                   }
                   placeholder="Reviewer verification notes (checked section wording & judicial status)..."
-                  className="flex-1 h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                  className="flex-1 h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
                 />
                 <Button
                   type="button"
@@ -268,8 +268,8 @@ export default function AdminDashboardPage() {
 
       {/* Outdated Information Alerts */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#123C32] flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-[#9A5B13]" />
+        <h2 className="text-lg font-bold text-[#14362D] flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5 text-[#8F5310]" />
           <span>
             Outdated Verification Alerts ({data?.snapshot.outdatedAlerts.length ?? 0})
           </span>
@@ -278,12 +278,12 @@ export default function AdminDashboardPage() {
           {(data?.snapshot.outdatedAlerts ?? []).map((sec) => (
             <div
               key={sec.id}
-              className="rounded-xl bg-[#FEF6EC] border border-[#9A5B13]/25 p-4 text-xs space-y-1"
+              className="rounded bg-[#FEF7EC] border border-[#8F5310]/25 p-4 text-xs space-y-1"
             >
-              <p className="font-bold text-[#9A5B13]">
+              <p className="font-bold text-[#8F5310]">
                 {sec.shortTitle} ({sec.sectionNumber})
               </p>
-              <p className="text-[#202923]">
+              <p className="text-[#1E2420]">
                 Last verified: <bdi>{sec.lastVerifiedAt.slice(0, 10)}</bdi> — exceeds 180-day re-verification threshold.
               </p>
             </div>
@@ -293,14 +293,14 @@ export default function AdminDashboardPage() {
 
       {/* Citizen Feedback & Incorrect-Info Reports */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#123C32] flex items-center gap-2">
-          <MessageSquareWarning className="w-5 h-5 text-[#1B5545]" />
+        <h2 className="text-lg font-bold text-[#14362D] flex items-center gap-2">
+          <MessageSquareWarning className="w-5 h-5 text-[#1D4D40]" />
           <span>
             Citizen Feedback & Incorrect-Info Reports ({data?.snapshot.feedback.length ?? 0})
           </span>
         </h2>
         {(data?.snapshot.feedback.length ?? 0) === 0 ? (
-          <p className="text-xs text-[#4C5850]">
+          <p className="text-xs text-[#525B54]">
             No open incorrect-information reports submitted yet.
           </p>
         ) : (
@@ -308,14 +308,14 @@ export default function AdminDashboardPage() {
             {data?.snapshot.feedback.map((fb) => (
               <div
                 key={fb.id}
-                className="rounded-xl bg-white border border-[#202923]/12 p-4 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="rounded bg-white border border-[#1E2420]/12 p-4 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div>
-                  <span className="font-bold text-[#123C32]">
+                  <span className="font-bold text-[#14362D]">
                     [{fb.issueType}] on {fb.targetType}{" "}
                     {fb.targetId ? `(${fb.targetId})` : ""}
                   </span>
-                  <p className="text-[#4C5850] mt-1">{fb.details}</p>
+                  <p className="text-[#525B54] mt-1">{fb.details}</p>
                 </div>
                 <Badge variant="caution">{fb.status}</Badge>
               </div>
@@ -326,22 +326,22 @@ export default function AdminDashboardPage() {
 
       {/* Immutable Administrative Audit History */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#123C32] flex items-center gap-2">
-          <History className="w-5 h-5 text-[#123C32]" />
+        <h2 className="text-lg font-bold text-[#14362D] flex items-center gap-2">
+          <History className="w-5 h-5 text-[#14362D]" />
           <span>Immutable Administrative Audit History</span>
         </h2>
-        <div className="rounded-2xl bg-white border border-[#202923]/12 divide-y divide-[#202923]/10">
+        <div className="rounded-md bg-white border border-[#1E2420]/12 divide-y divide-[#1E2420]/10">
           {(data?.snapshot.auditLogs ?? []).map((log) => (
             <div key={log.id} className="p-4 text-xs space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-[#123C32]">
+                <span className="font-bold text-[#14362D]">
                   {log.action} • {log.entityType} ({log.entityId})
                 </span>
-                <span className="text-[#4C5850] tabular-nums">
+                <span className="text-[#525B54] tabular-nums">
                   {log.createdAt.slice(0, 19).replace("T", " ")} UTC • Role: {log.actorRole}
                 </span>
               </div>
-              <p className="text-[#4C5850]">{log.notes}</p>
+              <p className="text-[#525B54]">{log.notes}</p>
             </div>
           ))}
         </div>

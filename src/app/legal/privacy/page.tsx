@@ -7,16 +7,16 @@ export const metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-      <h1 className="text-3xl font-bold text-[#123C32]">
+      <h1 className="text-3xl font-bold text-[#14362D]">
         Privacy Policy & Sensitive Case Protection
       </h1>
-      <p className="text-sm text-[#4C5850]">
+      <p className="text-sm text-[#525B54]">
         Effective Date: December 2026 • HAQ Pakistan AI
       </p>
 
-      <div className="rounded-2xl bg-white border border-[#202923]/12 p-6 space-y-4 text-sm leading-relaxed text-[#202923]">
+      <div className="rounded-md bg-white border border-[#1E2420]/12 p-6 space-y-4 text-sm leading-relaxed text-[#1E2420]">
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             1. No Mandatory Registration for Basic Guidance
           </h2>
           <p>
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             2. Automatic Pakistani PII Redaction Before External AI Calls
           </h2>
           <p>
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             3. Row Level Security (RLS), Private Storage & No Search Indexing
           </h2>
           <p>
@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             4. Your Right to Immediate Data Deletion
           </h2>
           <p>

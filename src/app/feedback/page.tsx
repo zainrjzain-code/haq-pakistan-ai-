@@ -45,10 +45,10 @@ function FeedbackFormContent() {
           <Flag className="w-3.5 h-3.5" />
           Public Legal Accuracy Safeguard
         </Badge>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#123C32]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#14362D]">
           Report Outdated Law, Wrong Contact, or AI Issue
         </h1>
-        <p className="text-sm text-[#4C5850]">
+        <p className="text-sm text-[#525B54]">
           Help keep HAQ Pakistan AI accurate. Every report enters our human legal reviewer queue for verification against official gazettes.
         </p>
       </div>
@@ -56,9 +56,9 @@ function FeedbackFormContent() {
       {submitted && (
         <div
           role="status"
-          className="rounded-xl bg-[#123C32] text-white p-4 text-sm flex items-center gap-2"
+          className="rounded bg-[#14362D] text-white p-4 text-sm flex items-center gap-2"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#C9A96E]" />
+          <CheckCircle2 className="w-4 h-4 text-[#B08D57]" />
           <span>Thank you—your accuracy report has been logged for human review.</span>
         </div>
       )}
@@ -66,7 +66,7 @@ function FeedbackFormContent() {
       {errorMsg && (
         <div
           role="alert"
-          className="rounded-xl bg-[#FEF6F6] border border-[#9E2A2B]/30 text-[#9E2A2B] p-4 text-sm flex items-center gap-2"
+          className="rounded bg-[#FEF6F6] border border-[#962626]/30 text-[#962626] p-4 text-sm flex items-center gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
@@ -75,7 +75,7 @@ function FeedbackFormContent() {
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl bg-white border border-[#202923]/12 p-6 space-y-4"
+        className="rounded-md bg-white border border-[#1E2420]/12 p-6 space-y-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -86,7 +86,7 @@ function FeedbackFormContent() {
               id="fb-target"
               value={targetType}
               onChange={(e) => setTargetType(e.target.value)}
-              className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+              className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
             >
               <option value="law_section">Law or Section Summary</option>
               <option value="authority">Authority Contact / Helpline</option>
@@ -104,7 +104,7 @@ function FeedbackFormContent() {
               id="fb-issue"
               value={issueType}
               onChange={(e) => setIssueType(e.target.value)}
-              className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+              className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
             >
               <option value="outdated_law">Recent Statutory Amendment / Repeal</option>
               <option value="wrong_contact">Changed Helpline or Office Address</option>
@@ -124,7 +124,7 @@ function FeedbackFormContent() {
             value={targetId}
             onChange={(e) => setTargetId(e.target.value)}
             placeholder="e.g. sec-punjab-rent-15 or 1787"
-            className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+            className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
           />
         </div>
 
@@ -139,7 +139,7 @@ function FeedbackFormContent() {
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="Describe the amendment, official gazette reference, or contact correction..."
-            className="w-full rounded-xl bg-[#F8F7F2] border border-[#202923]/15 p-3 text-xs"
+            className="w-full rounded bg-[#FAF8F3] border border-[#1E2420]/15 p-3 text-xs"
           />
         </div>
 

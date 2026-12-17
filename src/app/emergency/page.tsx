@@ -2,7 +2,7 @@
 
 import React from "react";
 import { LogOut, PhoneCall, ShieldAlert } from "lucide-react";
-import { Badge, Button } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { useLanguage } from "@/lib/i18n/language-context";
 
 const EMERGENCY_CONTACTS = [
@@ -54,62 +54,60 @@ export default function EmergencyHelpPage() {
   const { language } = useLanguage();
 
   const handleQuickSafeExit = () => {
-    // Safety quick-exit for domestic abuse victims monitoring screen
     window.location.replace("https://www.google.com");
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="rounded-3xl bg-[#9E2A2B] text-white p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-3 max-w-2xl">
-          <Badge className="bg-white/15 text-white border border-white/25">
-            <ShieldAlert className="w-3.5 h-3.5" />
+      <div className="rounded-md bg-[#962626] text-white p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2.5 max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-widest text-white/85 inline-flex items-center gap-1.5">
+            <ShieldAlert className="w-4 h-4" />
             24/7 Verified Emergency & Crisis Directory
-          </Badge>
-          <h1 className="text-2xl sm:text-4xl font-bold">
+          </p>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-semibold">
             {language === "ur"
               ? "فوری ہنگامی مدد اور تحفظ کی ہیلپ لائنز"
               : "Immediate Emergency Help & Life-Safety Helplines"}
           </h1>
           <p className="text-sm text-white/90 leading-relaxed">
             {language === "ur"
-              ? "اگر آپ یا کوئی اور شخص اس وقت فوری جسمانی خطرے، گھریلو تشدد یا غیر قانونی حراست میں ہے تو اے آئی چیٹ کا انتظار نہ کریں — فوری نیچے دیے گئے سرکاری نمبروں پر کال کریں۔"
-              : "If you or someone near you faces immediate physical danger, domestic violence, or unlawful custody, do not wait for written applications—call the verified official emergency responders below immediately."}
+              ? "فوری جسمانی خطرے، گھریلو تشدد یا غیر قانونی حراست کی صورت میں فوری نیچے دیے گئے سرکاری نمبروں پر کال کریں۔"
+              : "If you or someone near you faces immediate physical danger, domestic violence, or unlawful custody, call these verified official responders immediately."}
           </p>
         </div>
 
         <Button
           type="button"
           onClick={handleQuickSafeExit}
-          className="bg-white text-[#9E2A2B] hover:bg-[#F8F7F2] font-bold shrink-0"
+          className="bg-white text-[#962626] hover:bg-[#FAF8F3] font-bold shrink-0"
         >
           <LogOut className="w-4 h-4" />
-          <span>Quick Safe Exit (Google)</span>
+          <span>Quick Safe Exit</span>
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="divide-y divide-[#1E2420]/12 border border-[#1E2420]/15 rounded-md bg-white">
         {EMERGENCY_CONTACTS.map((item) => (
           <div
             key={item.number}
-            className="rounded-2xl bg-white border border-[#202923]/12 p-6 flex flex-col justify-between space-y-4"
+            className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-2 text-2xl font-extrabold text-[#9E2A2B] tabular-nums">
-                <PhoneCall className="w-5 h-5" />
-                <bdi>{item.number}</bdi>
-              </span>
-              <h2 className="font-bold text-[#123C32] text-lg">
-                {language === "ur" ? item.titleUr : item.titleEn}
-              </h2>
-              <p className="text-xs text-[#4C5850] leading-relaxed">
-                {item.scope}
-              </p>
+            <div className="space-y-1">
+              <div className="flex items-center gap-3">
+                <span className="text-xl font-bold text-[#962626] tabular-nums">
+                  <bdi>{item.number}</bdi>
+                </span>
+                <h2 className="font-editorial text-lg font-semibold text-[#14362D]">
+                  {language === "ur" ? item.titleUr : item.titleEn}
+                </h2>
+              </div>
+              <p className="text-sm text-[#525B54]">{item.scope}</p>
             </div>
 
             <a
               href={`tel:${item.number}`}
-              className="inline-flex items-center justify-center gap-2 h-10 rounded-xl bg-[#123C32] text-white text-xs font-semibold hover:bg-[#1B5545]"
+              className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded bg-[#14362D] text-white text-xs font-semibold hover:bg-[#1D4D40] shrink-0"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>

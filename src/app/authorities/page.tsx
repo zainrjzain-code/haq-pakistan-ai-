@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Bookmark,
-  Building2,
   ExternalLink,
   FileSignature,
   PhoneCall,
@@ -72,27 +71,26 @@ export default function AuthoritiesPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
-      <div className="space-y-3">
-        <Badge variant="verified">
-          <Building2 className="w-3.5 h-3.5" />
-          Verified Government Authorities, Courts, Ombudsmen & Helplines
-        </Badge>
-        <h1 className="text-2xl sm:text-4xl font-bold text-[#123C32]">
+      <div className="space-y-2 pb-6 border-b border-[#1E2420]/12">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4D40]">
+          Official Public Offices, Courts, Ombudsmen & Helplines
+        </p>
+        <h1 className="font-editorial text-2xl sm:text-4xl font-semibold text-[#14362D]">
           {language === "ur"
             ? "متعلقہ سرکاری ادارے اور تصدیق شدہ ہیلپ لائنز"
-            : "Authority Finder & Official Helpline Directory"}
+            : "Authority Finder & Helpline Directory"}
         </h1>
-        <p className="text-sm sm:text-base text-[#4C5850] max-w-3xl">
+        <p className="text-sm sm:text-base text-[#525B54] max-w-3xl">
           {language === "ur"
-            ? "جانیں کہ آپ کی شکایت کس فورم میں جائے گی — صوبائی محکموں کے لیے محتسب پنجاب (1050) جبکہ بجلی، گیس، نادرا اور پاسپورٹ کے لیے وفاقی محتسب (1055)۔"
-            : "Find the exact department, ombudsman, tribunal, or toll-free helpline for your grievance—with zero unverified phone numbers and transparent fee disclosures."}
+            ? "صوبائی محکموں کے لیے محتسب پنجاب (1050) جبکہ بجلی، گیس، نادرا اور پاسپورٹ کے لیے وفاقی محتسب (1055) سے رجوع کریں۔"
+            : "Locate the exact department, ombudsman, tribunal, or toll-free helpline with transparent filing-fee disclosures."}
         </p>
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl bg-white border border-[#202923]/12 p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
-        <div className="md:col-span-8 flex items-center gap-2.5 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3.5 py-2.5">
-          <Search className="w-4 h-4 text-[#1B5545]" />
+      <div className="rounded-md bg-white border border-[#1E2420]/15 p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div className="md:col-span-8 flex items-center gap-2.5 rounded bg-[#FAF8F3] border border-[#1E2420]/18 px-3 py-2">
+          <Search className="w-4 h-4 text-[#525B54]" />
           <label htmlFor="authority-search" className="sr-only">
             Search authority or helpline
           </label>
@@ -101,7 +99,7 @@ export default function AuthoritiesPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search Ombudsman, 1050, 1055, 1787, 1099, 1043, Consumer Court, Rent Tribunal, FIA..."
+            placeholder="Search Ombudsman, 1050, 1055, 1787, 1099, 1043, Consumer Court, Rent Tribunal..."
             className="w-full bg-transparent text-sm focus:outline-none"
           />
         </div>
@@ -113,7 +111,7 @@ export default function AuthoritiesPage() {
             id="authority-type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="w-full h-11 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs font-semibold"
+            className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/18 px-3 text-xs font-semibold"
           >
             <option value="all">All Authority Types</option>
             <option value="ombudsman">Ombudsmen (Zero-Fee Redressal)</option>
@@ -127,14 +125,14 @@ export default function AuthoritiesPage() {
         </div>
       </div>
 
-      {/* Directory Cards */}
+      {/* Directory Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filtered.map((auth) => {
           const isSaved = savedSlugs.includes(auth.slug);
           return (
             <div
               key={auth.id}
-              className="rounded-2xl bg-white border border-[#202923]/12 p-6 flex flex-col justify-between space-y-4"
+              className="rounded-md bg-white border border-[#1E2420]/15 p-6 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -149,7 +147,7 @@ export default function AuthoritiesPage() {
                         : "Punjab Authority"}
                     </Badge>
                     {auth.isEmergency && (
-                      <Badge variant="emergency">Emergency / Crisis</Badge>
+                      <Badge variant="emergency">Emergency</Badge>
                     )}
                   </div>
 
@@ -157,10 +155,10 @@ export default function AuthoritiesPage() {
                     type="button"
                     onClick={() => void handleBookmark(auth.slug)}
                     aria-pressed={isSaved}
-                    className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer ${
+                    className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded border cursor-pointer ${
                       isSaved
-                        ? "bg-[#123C32] text-[#C9A96E] border-[#123C32]"
-                        : "bg-[#F8F7F2] text-[#202923] border-[#202923]/15"
+                        ? "bg-[#14362D] text-[#D6B882] border-[#14362D]"
+                        : "bg-[#FAF8F3] text-[#1E2420] border-[#1E2420]/15"
                     }`}
                   >
                     <Bookmark className="w-3.5 h-3.5" />
@@ -168,55 +166,55 @@ export default function AuthoritiesPage() {
                   </button>
                 </div>
 
-                <h2 className="text-lg font-bold text-[#123C32]">
+                <h2 className="font-editorial text-lg font-semibold text-[#14362D]">
                   {language === "ur" ? auth.nameUr : auth.nameEn}
                 </h2>
-                <p className="text-sm text-[#4C5850] leading-relaxed">
+                <p className="text-sm text-[#525B54] leading-relaxed">
                   {auth.mandateSummary[language]}
                 </p>
 
                 {auth.contacts.map((cnt) => (
                   <div
                     key={cnt.id}
-                    className="rounded-xl bg-[#F8F7F2] p-3.5 text-xs space-y-1 border border-[#202923]/8"
+                    className="rounded bg-[#FAF8F3] p-3.5 text-xs space-y-1 border border-[#1E2420]/10"
                   >
                     {cnt.helplineNumber && (
-                      <p className="font-bold text-[#123C32] text-sm inline-flex items-center gap-1.5">
-                        <PhoneCall className="w-4 h-4 text-[#1B5545]" />
+                      <p className="font-bold text-[#14362D] text-sm inline-flex items-center gap-1.5">
+                        <PhoneCall className="w-4 h-4 text-[#1D4D40]" />
                         <span>
                           Helpline: <bdi>{cnt.helplineNumber}</bdi>
                         </span>
                         {cnt.isTollFree && (
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-[#1B5545]/15 text-[#123C32]">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-[#1D4D40]/15 text-[#14362D]">
                             Toll-Free
                           </span>
                         )}
                       </p>
                     )}
-                    <p className="text-[#4C5850]">
+                    <p className="text-[#525B54]">
                       <strong>Office:</strong>{" "}
                       {language === "ur" ? cnt.addressUr : cnt.addressEn}
                     </p>
-                    <p className="text-[#4C5850]">
+                    <p className="text-[#525B54]">
                       <strong>Hours:</strong> <bdi>{cnt.operatingHours}</bdi>
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-[#202923]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="pt-3 border-t border-[#1E2420]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <a
                   href={auth.officialPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#123C32] hover:underline inline-flex items-center gap-1"
+                  className="font-semibold text-[#14362D] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Official Website</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <Link
                   href={`/complaints?authority=${encodeURIComponent(auth.nameEn)}`}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1B5545] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1D4D40] hover:underline"
                 >
                   <FileSignature className="w-3.5 h-3.5" />
                   <span>Draft Complaint to This Office</span>
@@ -227,35 +225,34 @@ export default function AuthoritiesPage() {
         })}
       </div>
 
-      {/* Verified Filing Procedures & Fee Transparency */}
+      {/* Verified Filing Procedures & Fee Records */}
       <section className="space-y-4 pt-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#123C32]">
+        <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#14362D]">
           {language === "ur"
-            ? "شکایت درج کروانے کا تصدیق شدہ طریقہ کار اور فیس کی تفصیل"
-            : "Verified Filing Procedures & Official Fee Records"}
+            ? "شکایت درج کروانے کا طریقہ کار اور فیس"
+            : "Verified Filing Procedures & Fee Records"}
         </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="divide-y divide-[#1E2420]/12 border border-[#1E2420]/15 rounded-md bg-white">
           {COMPLAINT_PROCEDURES.map((proc) => (
-            <div
-              key={proc.id}
-              className="rounded-2xl bg-white border border-[#202923]/12 p-5 space-y-3"
-            >
-              <Badge variant="verified">
-                {proc.feeSummary.isFree
-                  ? "Official Filing Fee: PKR 0 (Free)"
-                  : `Fee: PKR ${proc.feeSummary.amountPkr}`}
-              </Badge>
-              <h3 className="font-bold text-[#123C32]">
-                {proc.title[language]}
-              </h3>
-              <ol className="space-y-2 text-xs text-[#202923]">
+            <div key={proc.id} className="p-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-editorial text-lg font-semibold text-[#14362D]">
+                  {proc.title[language]}
+                </h3>
+                <Badge variant="verified">
+                  {proc.feeSummary.isFree
+                    ? "Official Fee: PKR 0 (Free)"
+                    : `Fee: PKR ${proc.feeSummary.amountPkr}`}
+                </Badge>
+              </div>
+              <ol className="space-y-1.5 text-sm text-[#1E2420]">
                 {proc.steps.map((st) => (
                   <li key={st.en} className="leading-relaxed">
                     {st[language]}
                   </li>
                 ))}
               </ol>
-              <p className="text-[11px] text-[#1B5545] bg-[#F8F7F2] p-2.5 rounded-lg">
+              <p className="text-xs text-[#1D4D40] bg-[#FAF8F3] p-3 rounded border border-[#1E2420]/10">
                 {proc.feeSummary.note[language]}
               </p>
             </div>

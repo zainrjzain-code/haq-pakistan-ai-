@@ -115,12 +115,12 @@ function ComplaintBuilderWorkspace() {
           <FileSignature className="w-3.5 h-3.5" />
           Bilingual Urdu & English Legal Document Builder • Zero Invented Facts
         </Badge>
-        <h1 className="text-2xl sm:text-4xl font-bold text-[#123C32]">
+        <h1 className="text-2xl sm:text-4xl font-bold text-[#14362D]">
           {uiLang === "ur"
             ? "شکایت اور قانونی درخواست نویس (اردو اور انگریزی)"
             : "Formal Complaint & Application Generator"}
         </h1>
-        <p className="text-sm sm:text-base text-[#4C5850] max-w-3xl">
+        <p className="text-sm sm:text-base text-[#525B54] max-w-3xl">
           {uiLang === "ur"
             ? "یہ ٹول آپ کے درج کردہ حقائق میں کوئی فرضی بات شامل نہیں کرتا۔ تیار شدہ مسودے کو آن لائن ایڈٹ کریں، پی ڈی ایف کے طور پر پرنٹ/سیو کریں یا ڈاؤن لوڈ کریں۔"
             : "Generates structured, editable Urdu and English legal complaints and notices. Clearly separates your verbatim facts from statutory headers, and supports instant Print / Save as PDF."}
@@ -130,7 +130,7 @@ function ComplaintBuilderWorkspace() {
       {errorMsg && (
         <div
           role="alert"
-          className="no-print rounded-xl bg-[#FEF6F6] border border-[#9E2A2B]/30 text-[#9E2A2B] px-4 py-3 text-sm flex items-center gap-2"
+          className="no-print rounded bg-[#FEF6F6] border border-[#962626]/30 text-[#962626] px-4 py-3 text-sm flex items-center gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
@@ -141,18 +141,18 @@ function ComplaintBuilderWorkspace() {
         {/* Form Inputs */}
         <form
           onSubmit={handleGenerate}
-          className="no-print lg:col-span-6 rounded-2xl bg-white border border-[#202923]/12 p-6 space-y-4"
+          className="no-print lg:col-span-6 rounded-md bg-white border border-[#1E2420]/12 p-6 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="tpl-type" className="block text-xs font-bold text-[#123C32] mb-1">
+              <label htmlFor="tpl-type" className="block text-xs font-bold text-[#14362D] mb-1">
                 Document Category
               </label>
               <select
                 id="tpl-type"
                 value={templateType}
                 onChange={(e) => setTemplateType(e.target.value as ComplaintTemplateType)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs font-medium"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs font-medium"
               >
                 {(Object.keys(TEMPLATE_LABELS) as ComplaintTemplateType[]).map((key) => (
                   <option key={key} value={key}>
@@ -163,14 +163,14 @@ function ComplaintBuilderWorkspace() {
             </div>
 
             <div>
-              <label htmlFor="doc-lang" className="block text-xs font-bold text-[#123C32] mb-1">
+              <label htmlFor="doc-lang" className="block text-xs font-bold text-[#14362D] mb-1">
                 Document Language
               </label>
               <select
                 id="doc-lang"
                 value={docLang}
                 onChange={(e) => setDocLang(e.target.value as "en" | "ur")}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs font-medium"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs font-medium"
               >
                 <option value="en">Formal English (LTR)</option>
                 <option value="ur">رسمی اردو درخواست (Urdu RTL)</option>
@@ -188,7 +188,7 @@ function ComplaintBuilderWorkspace() {
                 required
                 value={authorityName}
                 onChange={(e) => setAuthorityName(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
             <div>
@@ -200,7 +200,7 @@ function ComplaintBuilderWorkspace() {
                 required
                 value={authorityAddress}
                 onChange={(e) => setAuthorityAddress(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
           </div>
@@ -216,7 +216,7 @@ function ComplaintBuilderWorkspace() {
                 value={applicantName}
                 onChange={(e) => setApplicantName(e.target.value)}
                 placeholder="e.g. Muhammad Bilal / Ayesha Tariq"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
             <div>
@@ -228,7 +228,7 @@ function ComplaintBuilderWorkspace() {
                 value={applicantCnic}
                 onChange={(e) => setApplicantCnic(e.target.value)}
                 placeholder="35202-1234567-1"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
           </div>
@@ -242,7 +242,7 @@ function ComplaintBuilderWorkspace() {
                 id="app-father"
                 value={applicantFatherOrSpouse}
                 onChange={(e) => setApplicantFatherOrSpouse(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
             <div>
@@ -254,7 +254,7 @@ function ComplaintBuilderWorkspace() {
                 value={applicantPhone}
                 onChange={(e) => setApplicantPhone(e.target.value)}
                 placeholder="0300-0000000"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
             <div>
@@ -266,7 +266,7 @@ function ComplaintBuilderWorkspace() {
                 required
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
           </div>
@@ -281,7 +281,7 @@ function ComplaintBuilderWorkspace() {
               value={applicantAddress}
               onChange={(e) => setApplicantAddress(e.target.value)}
               placeholder="Street / Mohalla / Tehsil"
-              className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+              className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
             />
           </div>
 
@@ -296,7 +296,7 @@ function ComplaintBuilderWorkspace() {
                 value={respondentName}
                 onChange={(e) => setRespondentName(e.target.value)}
                 placeholder="Name of seller, employer, landlord, or office"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
             <div>
@@ -309,7 +309,7 @@ function ComplaintBuilderWorkspace() {
                 required
                 value={incidentDate}
                 onChange={(e) => setIncidentDate(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
           </div>
@@ -325,7 +325,7 @@ function ComplaintBuilderWorkspace() {
                 value={subjectLine}
                 onChange={(e) => setSubjectLine(e.target.value)}
                 placeholder="e.g. Application for refund of defective appliance / registration of FIR"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
             <div>
@@ -337,7 +337,7 @@ function ComplaintBuilderWorkspace() {
                 value={priorReferenceNumber}
                 onChange={(e) => setPriorReferenceNumber(e.target.value)}
                 placeholder="Optional reference number"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
           </div>
@@ -353,7 +353,7 @@ function ComplaintBuilderWorkspace() {
               value={userProvidedFacts}
               onChange={(e) => setUserProvidedFacts(e.target.value)}
               placeholder="Write exact dates, amounts, receipt numbers, and events in your own words..."
-              className="w-full rounded-xl bg-[#F8F7F2] border border-[#202923]/15 p-3 text-xs"
+              className="w-full rounded bg-[#FAF8F3] border border-[#1E2420]/15 p-3 text-xs"
             />
           </div>
 
@@ -368,7 +368,7 @@ function ComplaintBuilderWorkspace() {
               value={reliefRequested}
               onChange={(e) => setReliefRequested(e.target.value)}
               placeholder="e.g. Direct correction of disputed bill / refund of PKR 45,000 / registration of lawful FIR"
-              className="w-full rounded-xl bg-[#F8F7F2] border border-[#202923]/15 p-3 text-xs"
+              className="w-full rounded bg-[#FAF8F3] border border-[#1E2420]/15 p-3 text-xs"
             />
           </div>
 
@@ -381,20 +381,20 @@ function ComplaintBuilderWorkspace() {
         </form>
 
         {/* Live Editable Preview & Print / PDF Sheet */}
-        <div className="lg:col-span-6 rounded-2xl bg-white border border-[#202923]/12 p-6 flex flex-col justify-between print-sheet">
+        <div className="lg:col-span-6 rounded-md bg-white border border-[#1E2420]/12 p-6 flex flex-col justify-between print-sheet">
           {!editableDraft ? (
             <div className="no-print h-full flex flex-col items-center justify-center text-center py-20 px-4 space-y-3">
-              <FileSignature className="w-10 h-10 text-[#123C32]/40" />
-              <h2 className="text-lg font-bold text-[#123C32]">
+              <FileSignature className="w-10 h-10 text-[#14362D]/40" />
+              <h2 className="text-lg font-bold text-[#14362D]">
                 Live Bilingual Document Preview & Editor
               </h2>
-              <p className="text-xs text-[#4C5850] max-w-sm">
+              <p className="text-xs text-[#525B54] max-w-sm">
                 Complete your factual details on the form to generate a structured Urdu or English complaint ready for inline editing, A4 printing, or Save-as-PDF.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#202923]/10">
+              <div className="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1E2420]/10">
                 <Badge variant="verified">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Editable Preview ({docLang === "ur" ? "اردو RTL" : "English LTR"})
@@ -422,7 +422,7 @@ function ComplaintBuilderWorkspace() {
               </div>
 
               {clauseNotice && (
-                <p className="no-print rounded-xl bg-[#F8F7F2] border border-[#C9A96E]/50 p-3 text-xs text-[#123C32]">
+                <p className="no-print rounded bg-[#FAF8F3] border border-[#B08D57]/50 p-3 text-xs text-[#14362D]">
                   {clauseNotice}
                 </p>
               )}
@@ -436,7 +436,7 @@ function ComplaintBuilderWorkspace() {
                 value={editableDraft}
                 onChange={(e) => setEditableDraft(e.target.value)}
                 rows={24}
-                className={`w-full rounded-xl border border-[#202923]/15 p-4 text-sm leading-relaxed bg-[#FFFEFC] focus:outline-none focus:border-[#123C32] ${
+                className={`w-full rounded border border-[#1E2420]/15 p-4 text-sm leading-relaxed bg-[#FFFEFC] focus:outline-none focus:border-[#14362D] ${
                   docLang === "ur" ? "font-urdu text-base" : "font-mono text-xs"
                 }`}
               />

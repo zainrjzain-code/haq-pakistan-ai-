@@ -7,13 +7,13 @@ export const metadata = {
 export default function TermsAndDisclaimerPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-      <h1 className="text-3xl font-bold text-[#123C32]">
+      <h1 className="text-3xl font-bold text-[#14362D]">
         Terms of Use & Mandatory Legal Disclaimer
       </h1>
 
-      <div className="rounded-2xl bg-white border border-[#202923]/12 p-6 space-y-4 text-sm leading-relaxed text-[#202923]">
+      <div className="rounded-md bg-white border border-[#1E2420]/12 p-6 space-y-4 text-sm leading-relaxed text-[#1E2420]">
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             1. Not a Law Firm & No Advocate-Client Relationship
           </h2>
           <p>
@@ -22,7 +22,7 @@ export default function TermsAndDisclaimerPage() {
         </section>
 
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             2. Jurisdictional Boundaries (Phase 1: Punjab & Federal Law)
           </h2>
           <p>
@@ -31,7 +31,7 @@ export default function TermsAndDisclaimerPage() {
         </section>
 
         <section className="space-y-1.5">
-          <h2 className="font-bold text-[#123C32] text-base">
+          <h2 className="font-bold text-[#14362D] text-base">
             3. Citizen Responsibility When Submitting Complaints
           </h2>
           <p>

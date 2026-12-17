@@ -6,17 +6,11 @@ import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  BookOpenCheck,
-  Building2,
-  CheckCircle2,
   ExternalLink,
   FileCheck2,
-  FileSignature,
+  FileText,
   PhoneCall,
-  Scale,
   Search,
-  Shield,
-  ShieldAlert,
 } from "lucide-react";
 import {
   OFFICIAL_LEGAL_SOURCES,
@@ -24,18 +18,34 @@ import {
   SITUATION_GUIDES,
 } from "@/data/verified-legal-kb";
 import { Badge, Button } from "@/components/ui/primitives";
-import { SpotlightCard } from "@/components/visual/spotlight-card";
+import { EditorialReveal } from "@/components/visual/editorial-reveal";
 import { useLanguage } from "@/lib/i18n/language-context";
 
-const PIPELINE_STAGES = [
-  { step: "01", en: "Problem", ur: "مسئلہ", roman_ur: "Masla" },
-  { step: "02", en: "Clarification", ur: "وضاحت", roman_ur: "Wazahat" },
-  { step: "03", en: "Verified Law", ur: "تصدیق شدہ قانون", roman_ur: "Verified Qanoon" },
-  { step: "04", en: "Your Rights", ur: "آپ کے حقوق", roman_ur: "Aap ke Huqooq" },
-  { step: "05", en: "Action Plan", ur: "عملی لائحہ عمل", roman_ur: "Action Plan" },
-  { step: "06", en: "Authority", ur: "متعلقہ ادارہ", roman_ur: "Mutaliqa Idara" },
-  { step: "07", en: "Complaint", ur: "تحریری درخواست", roman_ur: "Shikayat" },
-  { step: "08", en: "Escalation", ur: "اپیل / اعلیٰ فورم", roman_ur: "Escalation" },
+const JOURNEY_STEPS = [
+  {
+    num: "01",
+    en: { title: "Clarify Facts", desc: "Confirm your city, jurisdiction, and written proof." },
+    ur: { title: "حقائق کی وضاحت", desc: "اپنا ضلع، دائرہ اختیار اور دستیاب ثبوت واضح کریں۔" },
+    roman_ur: { title: "Haqaiq ki Wazahat", desc: "Apna shehar aur saboot wazeh karain." },
+  },
+  {
+    num: "02",
+    en: { title: "Verified Law", desc: "Match human-approved Federal or Punjab statutes." },
+    ur: { title: "تصدیق شدہ قانون", desc: "وفاقی یا پنجاب کے تصدیق شدہ قوانین سے رہنمائی۔" },
+    roman_ur: { title: "Verified Qanoon", desc: "Wafaqi ya Punjab qawaneen se mutabiqat." },
+  },
+  {
+    num: "03",
+    en: { title: "Right Authority", desc: "Locate the exact court, ombudsman, or helpline." },
+    ur: { title: "درست سرکاری ادارہ", desc: "متعلقہ عدالت، محتسب یا ہیلپ لائن کی نشاندہی۔" },
+    roman_ur: { title: "Durust Idara", desc: "Mutaliqa adalat, mohtasib ya helpline." },
+  },
+  {
+    num: "04",
+    en: { title: "Formal Action", desc: "Draft an editable Urdu or English application." },
+    ur: { title: "تحریری قانونی قدم", desc: "اردو یا انگریزی میں قابلِ تدوین درخواست تیار کریں۔" },
+    roman_ur: { title: "Tehreeri Qadam", desc: "Urdu ya English mein darkhwast tayyar karain." },
+  },
 ];
 
 export default function HomePage() {
@@ -46,409 +56,369 @@ export default function HomePage() {
   const handleHeroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = heroQuery.trim();
-    if (!trimmed) {
-      router.push("/ask");
-      return;
-    }
-    router.push(`/ask?q=${encodeURIComponent(trimmed)}`);
+    router.push(trimmed ? `/ask?q=${encodeURIComponent(trimmed)}` : "/ask");
   };
-
-  const quickPrompts =
-    language === "ur"
-      ? [
-          "لاہور میں تھانہ ایف آئی آر درج نہیں کر رہا",
-          "مکان مالک بغیر نوٹس گھر خالی کروا رہا ہے",
-          "لیسکو بجلی کا غلط بل آیا ہے",
-          "دفتر میں ہراسانی کی شکایت کہاں کروں؟",
-        ]
-      : language === "roman_ur"
-        ? [
-            "Lahore mein thana FIR darj nahi kar raha",
-            "Makan malik baghair notice nikal raha hai",
-            "LESCO bijli ka ghalat bill aaya hai",
-            "Company pichlay 2 maheenay ki tankhwah nahi de rahi",
-          ]
-        : [
-            "Police station in Lahore refuses to register my FIR",
-            "Landlord threatening forced eviction without Rent Tribunal notice",
-            "Inflated LESCO electricity detection bill — how to complain free?",
-            "Employer withholding 2 months of earned salary in Punjab",
-          ];
 
   return (
     <div>
-      {/* Editorial Civic-Tech Hero Section */}
-      <section className="relative overflow-hidden bg-[#123C32] text-[#F8F7F2] border-b border-[#C9A96E]/25">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 18% 20%, rgba(201, 169, 110, 0.28), transparent 45%), radial-gradient(circle at 85% 75%, rgba(27, 85, 69, 0.7), transparent 50%)",
-          }}
-        />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl space-y-6"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#1B5545] border border-[#C9A96E]/40 px-3.5 py-1 text-xs font-medium text-[#C9A96E]">
-              <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-              {t.heroBadge}
-            </span>
-
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.16]">
-              {t.heroTitle}
-            </h1>
-
-            <p className="text-base sm:text-lg text-[#F8F7F2]/85 max-w-3xl leading-relaxed">
-              {t.heroSubtitle}
-            </p>
-
-            {/* Immediate Interactive Problem Intake */}
-            <form
-              onSubmit={handleHeroSubmit}
-              className="bg-white rounded-2xl p-2 sm:p-2.5 shadow-xl border border-[#C9A96E]/30 max-w-3xl"
+      {/* 1. Editorial Split-Screen Hero */}
+      <section className="border-b border-[#1E2420]/12 bg-[#FAF8F3]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 space-y-6"
             >
-              <div className="flex flex-col sm:flex-row gap-2">
-                <label htmlFor="hero-situation-input" className="sr-only">
-                  {t.heroInputPlaceholder}
-                </label>
-                <div className="flex-1 flex items-center gap-2.5 px-3 py-2">
-                  <Search
-                    className="w-5 h-5 text-[#1B5545] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="hero-situation-input"
-                    type="text"
-                    value={heroQuery}
-                    onChange={(e) => setHeroQuery(e.target.value)}
-                    placeholder={t.heroInputPlaceholder}
-                    className="w-full bg-transparent text-[#202923] placeholder:text-[#4C5850] text-sm sm:text-base focus:outline-none"
-                  />
-                </div>
-                <Button type="submit" variant="primary" size="lg" className="shrink-0">
-                  <span>{t.heroCtaAsk}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-                </Button>
-              </div>
-            </form>
-
-            {/* Real Everyday Citizen Scenario Starters */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              {quickPrompts.map((prompt) => (
-                <Link
-                  key={prompt}
-                  href={`/ask?q=${encodeURIComponent(prompt)}`}
-                  className="text-xs px-3 py-1.5 rounded-full bg-[#1B5545]/80 hover:bg-[#1B5545] text-[#F8F7F2] border border-[#F8F7F2]/15 transition-colors"
-                >
-                  {prompt}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* 8-Stage Citizen Resolution Pipeline Rail */}
-          <div className="mt-12 pt-8 border-t border-[#F8F7F2]/12">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A96E] mb-4">
-              {language === "ur"
-                ? "حق اے آئی کا 8 مرحلہ جاتی قانونی طریقہ کار"
-                : "The 8-Stage Haq Citizen Resolution Architecture"}
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-              {PIPELINE_STAGES.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-xl bg-[#1B5545]/55 border border-[#F8F7F2]/12 px-3 py-2.5"
-                >
-                  <span className="text-[11px] font-bold text-[#C9A96E] tabular-nums block">
-                    {item.step}
-                  </span>
-                  <span className="text-xs font-semibold text-white">
-                    {item[language]}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Citizen Rights Categories Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 haq-editorial-grid">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <Badge variant="verified">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              {language === "ur"
-                ? "انسانی تصدیق شدہ قانونی شعبے"
-                : "Human-Verified Statutory Domains"}
-            </Badge>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#123C32] mt-2">
-              {language === "ur"
-                ? "شہری حقوق کے بنیادی شعبے"
-                : language === "roman_ur"
-                  ? "Shehri Huqooq ke Bunyadi Shobay"
-                  : "Citizen Rights & Everyday Legal Protection"}
-            </h2>
-          </div>
-          <Link
-            href="/rights"
-            className="text-sm font-semibold text-[#123C32] hover:text-[#1B5545] inline-flex items-center gap-1.5"
-          >
-            <span>{t.heroCtaBrowse}</span>
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {RIGHTS_CATEGORIES.map((cat) => (
-            <SpotlightCard key={cat.id} className="p-6 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="w-10 h-10 rounded-xl bg-[#123C32]/8 text-[#123C32] flex items-center justify-center">
-                    <Scale className="w-5 h-5" />
-                  </span>
-                  {cat.isEmergency && (
-                    <Badge variant="emergency">Priority Protection</Badge>
-                  )}
-                </div>
-                <h3 className="text-lg font-bold text-[#123C32]">
-                  {cat.title[language]}
-                </h3>
-                <p className="text-sm text-[#4C5850] leading-relaxed">
-                  {cat.description[language]}
-                </p>
-              </div>
-              <div className="pt-5 mt-5 border-t border-[#202923]/8 flex items-center justify-between gap-2">
-                <Link
-                  href={`/rights?category=${encodeURIComponent(cat.slug)}`}
-                  className="text-xs font-semibold text-[#123C32] hover:underline inline-flex items-center gap-1"
-                >
-                  <span>
-                    {language === "ur" ? "مکمل رہنمائی دیکھیں" : "View Situation Guide"}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                </Link>
-                <Link
-                  href={`/laws?category=${encodeURIComponent(cat.slug)}`}
-                  className="text-xs font-medium text-[#1B5545] hover:underline"
-                >
-                  {language === "ur" ? "متعلقہ قوانین" : "Verified Laws"}
-                </Link>
-              </div>
-            </SpotlightCard>
-          ))}
-        </div>
-      </section>
-
-      {/* Practical Legal Action Workbench Strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="rounded-3xl bg-white border border-[#202923]/12 p-6 sm:p-10 shadow-sm">
-          <div className="max-w-2xl mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#123C32]">
-              {language === "ur"
-                ? "صرف معلومات نہیں — عملی قانونی اوزار"
-                : "From Legal Clarity to Formal Written Action"}
-            </h2>
-            <p className="text-sm sm:text-base text-[#4C5850] mt-2">
-              {language === "ur"
-                ? "بغیر وکیل کی پیچیدہ اصطلاحات کے، اپنے حقائق کی بنیاد پر باضابطہ اردو یا انگریزی درخواست تیار کریں، دستاویزات کی جانچ کریں اور متعلقہ سرکاری ادارہ تلاش کریں۔"
-                : "Every tool runs on verified statutory procedures, strict PII privacy redaction, and zero filing-fee public ombudsman pathways wherever available."}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link
-              href="/complaints"
-              className="group rounded-2xl bg-[#F8F7F2] p-5 border border-[#202923]/10 hover:border-[#123C32]/40 transition-all"
-            >
-              <FileSignature className="w-6 h-6 text-[#123C32] mb-3" />
-              <h3 className="font-bold text-[#123C32] group-hover:underline">
-                {language === "ur" ? "اردو / انگریزی درخواست نویس" : "Complaint & Notice Builder"}
-              </h3>
-              <p className="text-xs text-[#4C5850] mt-1.5">
-                {language === "ur"
-                  ? "تھانہ، محتسب، کنزیومر کورٹ اور لیبر آفس کے لیے قابلِ تدوین اور پرنٹ ایبل درخواستیں۔"
-                  : "Generate, edit, print & save formal Urdu and English complaints without invented facts."}
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4D40]">
+                {t.heroBadge}
               </p>
-            </Link>
 
-            <Link
-              href="/analyzer"
-              className="group rounded-2xl bg-[#F8F7F2] p-5 border border-[#202923]/10 hover:border-[#123C32]/40 transition-all"
-            >
-              <FileCheck2 className="w-6 h-6 text-[#123C32] mb-3" />
-              <h3 className="font-bold text-[#123C32] group-hover:underline">
-                {language === "ur" ? "محفوظ دستاویز تجزیہ کار" : "Private Document Analyzer"}
-              </h3>
-              <p className="text-xs text-[#4C5850] mt-1.5">
-                {language === "ur"
-                  ? "کرایہ نامہ، نوٹس یا بل اپ لوڈ کریں — شناختی کارڈ اور فون نمبر خودکار طور پر ماسک کیے جاتے ہیں۔"
-                  : "Inspect notices, contracts & bills with automatic CNIC/phone PII scrubbing and signed private URLs."}
+              <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#14362D] leading-[1.15]">
+                {t.heroTitle}
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#525B54] max-w-xl leading-relaxed">
+                {t.heroSubtitle}
               </p>
-            </Link>
 
-            <Link
-              href="/authorities"
-              className="group rounded-2xl bg-[#F8F7F2] p-5 border border-[#202923]/10 hover:border-[#123C32]/40 transition-all"
-            >
-              <Building2 className="w-6 h-6 text-[#123C32] mb-3" />
-              <h3 className="font-bold text-[#123C32] group-hover:underline">
-                {language === "ur" ? "سرکاری ادارے و ہیلپ لائنز" : "Authority & Helpline Finder"}
-              </h3>
-              <p className="text-xs text-[#4C5850] mt-1.5">
-                {language === "ur"
-                  ? "صوبائی محتسب 1050، وفاقی محتسب 1055، آئی جی 1787 اور کنزیومر کورٹس کی تصدیق شدہ ڈائریکٹری۔"
-                  : "Distinguish Provincial (1050) vs Federal (1055) forums, Consumer Courts, Rent Tribunals & Police 1787."}
-              </p>
-            </Link>
-
-            <Link
-              href="/emergency"
-              className="group rounded-2xl bg-[#FEF6F6] p-5 border border-[#9E2A2B]/25 hover:border-[#9E2A2B] transition-all"
-            >
-              <ShieldAlert className="w-6 h-6 text-[#9E2A2B] mb-3" />
-              <h3 className="font-bold text-[#9E2A2B] group-hover:underline">
-                {language === "ur" ? "فوری ہنگامی مدد" : "Emergency Help & Safety"}
-              </h3>
-              <p className="text-xs text-[#202923]/80 mt-1.5">
-                {language === "ur"
-                  ? "پولیس 15، ریسکیو 1122، ویمن ہیلپ لائن 1043، چائلڈ پروٹیکشن 1121 اور انسانی حقوق 1099۔"
-                  : "Direct one-tap access to Police 15, Rescue 1122, Women 1043, Child Protection 1121 & MoHR 1099."}
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Common Real-Life Situations Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#123C32]">
-            {language === "ur"
-              ? "روزمرہ مسائل کے فوری قانونی حل"
-              : "Situation-Based Action Playbooks"}
-          </h2>
-          <Link href="/rights" className="text-xs font-semibold text-[#1B5545] hover:underline">
-            {language === "ur" ? "تمام گائیڈز دیکھیں" : "See all playbooks"}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {SITUATION_GUIDES.map((guide) => (
-            <div
-              key={guide.id}
-              className="rounded-2xl bg-white border border-[#202923]/10 p-5 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-2.5">
-                  <Badge
-                    variant={
-                      guide.jurisdictionCode === "PK-FED" ? "federal" : "punjab"
-                    }
-                  >
-                    {guide.jurisdictionCode === "PK-FED"
-                      ? "Federal Law (Nationwide)"
-                      : "Punjab Provincial Law"}
-                  </Badge>
-                </div>
-                <h3 className="font-bold text-[#123C32] text-base">
-                  {guide.title[language]}
-                </h3>
-                <p className="text-xs text-[#4C5850] mt-2 leading-relaxed">
-                  {guide.whenApplies[language]}
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-[#202923]/8 flex items-center justify-between">
-                <Link
-                  href={`/rights#${guide.slug}`}
-                  className="text-xs font-semibold text-[#123C32] hover:underline inline-flex items-center gap-1"
-                >
-                  <BookOpenCheck className="w-3.5 h-3.5" />
-                  <span>{language === "ur" ? "مکمل مراحل" : "Action Checklist"}</span>
-                </Link>
-                <Link
-                  href={`/complaints?template=${guide.recommendedTemplateType}`}
-                  className="text-xs font-medium text-[#1B5545] hover:underline"
-                >
-                  {language === "ur" ? "درخواست بنائیں" : "Draft Application"}
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Official Pakistani Legal Sources Transparency Table */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="rounded-2xl bg-[#123C32] text-[#F8F7F2] p-6 sm:p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#F8F7F2]/15">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A96E]">
-                Zero Fabricated Citations • Human-Approved Legal Workflow
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                {language === "ur"
-                  ? "سرکاری پاکستانی قانونی ذرائع جن سے ریکارڈ تصدیق کیا جاتا ہے"
-                  : "Official Pakistani Statutory Portals Grounding Haq AI"}
-              </h2>
-            </div>
-            <Link
-              href="/laws"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C9A96E] text-[#123C32] text-xs font-bold shrink-0"
-            >
-              <span>{language === "ur" ? "قانون اور دفعہ تلاش کریں" : "Search Verified Laws"}</span>
-              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-6">
-            {OFFICIAL_LEGAL_SOURCES.map((src) => (
-              <a
-                key={src.id}
-                href={src.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl bg-[#1B5545]/60 hover:bg-[#1B5545] border border-[#F8F7F2]/12 p-4 transition-colors flex flex-col justify-between"
+              {/* Guided Intake Form */}
+              <form
+                onSubmit={handleHeroSubmit}
+                className="bg-white rounded-md p-2 border border-[#1E2420]/20 max-w-xl focus-within:border-[#14362D] transition-colors"
               >
-                <div>
-                  <span className="text-[11px] font-semibold text-[#C9A96E]">
-                    {src.jurisdictionCode === "PK-FED" ? "Federal" : "Punjab"} •{" "}
-                    <bdi>{src.domain}</bdi>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <label htmlFor="hero-situation-input" className="sr-only">
+                    {t.heroInputPlaceholder}
+                  </label>
+                  <div className="flex-1 flex items-center gap-2.5 px-2.5 py-1.5">
+                    <Search
+                      className="w-4 h-4 text-[#525B54] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="hero-situation-input"
+                      type="text"
+                      value={heroQuery}
+                      onChange={(e) => setHeroQuery(e.target.value)}
+                      placeholder={t.heroInputPlaceholder}
+                      className="w-full bg-transparent text-[#1E2420] placeholder:text-[#525B54]/75 text-sm focus:outline-none"
+                    />
+                  </div>
+                  <Button type="submit" variant="primary" size="md" className="shrink-0">
+                    <span>{t.heroCtaAsk}</span>
+                    <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                  </Button>
+                </div>
+              </form>
+
+              <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
+                <Link
+                  href="/rights"
+                  className="font-semibold text-[#14362D] underline underline-offset-4 decoration-[#B08D57] hover:text-[#1D4D40]"
+                >
+                  {t.heroCtaBrowse}
+                </Link>
+                <Link
+                  href="/emergency"
+                  className="font-semibold text-[#962626] hover:underline underline-offset-4"
+                >
+                  {t.emergencyCallNow} (<bdi>15 / 1122 / 1043</bdi>)
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Documentary Editorial Photograph */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
+            >
+              <figure className="overflow-hidden rounded-md border border-[#1E2420]/15 bg-[#F1EFE8]">
+                <img
+                  src="/images/hero-civic-pakistan.jpg"
+                  alt="Civic courthouse architecture in Punjab, Pakistan under warm daylight"
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 hover:scale-[1.015]"
+                />
+                <figcaption className="px-4 py-2.5 text-[11px] text-[#525B54] border-t border-[#1E2420]/10 bg-white">
+                  {language === "ur"
+                    ? "شہری حقوق اور قانونی آگاہی کا عوامی پلیٹ فارم — مرحلہ اول: پنجاب اور وفاقی قوانین"
+                    : "Public-interest legal information grounded in Federal & Punjab statutory records."}
+                </figcaption>
+              </figure>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. How Haq Works — Ruled Editorial Index (No Generic 3-Card Grid) */}
+      <section className="border-b border-[#1E2420]/12 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+          <EditorialReveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-[#1E2420]/12">
+              {JOURNEY_STEPS.map((item) => (
+                <div key={item.num} className="py-4 sm:py-0 sm:px-6 first:ps-0 last:pe-0 space-y-1.5">
+                  <span className="text-xs font-semibold text-[#B08D57] tabular-nums">
+                    {item.num}
                   </span>
-                  <p className="text-sm font-semibold text-white mt-1">
-                    {language === "ur" ? src.nameUr : src.nameEn}
+                  <h2 className="font-editorial text-lg font-semibold text-[#14362D]">
+                    {item[language].title}
+                  </h2>
+                  <p className="text-sm text-[#525B54] leading-relaxed">
+                    {item[language].desc}
                   </p>
                 </div>
-                <span className="text-[11px] text-[#F8F7F2]/75 mt-3 inline-flex items-center gap-1">
-                  <span>Official Portal</span>
-                  <ExternalLink className="w-3 h-3" />
-                </span>
-              </a>
-            ))}
-            <Link
-              href="/emergency"
-              className="rounded-xl bg-[#9E2A2B] hover:bg-[#872223] border border-white/15 p-4 transition-colors flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-[11px] font-semibold text-white/90">
-                  24/7 Crisis Helplines
-                </span>
-                <p className="text-sm font-bold text-white mt-1">
-                  <bdi>15 • 1122 • 1043 • 1099 • 1121</bdi>
+              ))}
+            </div>
+          </EditorialReveal>
+        </div>
+      </section>
+
+      {/* 3. Citizen Rights Categories — Editorial Directory + Documentary Context */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+        <EditorialReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4D40]">
+                {language === "ur" ? "شہری حقوق کے شعبے" : "Rights & Assistance Areas"}
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#14362D]">
+                {language === "ur"
+                  ? "روزمرہ مسائل اور بنیادی حقوق کی سادہ رہنمائی"
+                  : "Practical guidance for everyday disputes and serious rights issues."}
+              </h2>
+              <p className="text-sm text-[#525B54] leading-relaxed max-w-md">
+                {language === "ur"
+                  ? "ہر شعبہ تصدیق شدہ قوانین، درست سرکاری ادارے اور عملی اقدامات کی فہرست کے ساتھ مرتب کیا گیا ہے۔"
+                  : "Select an area to review your statutory protections, required documents, and competent government forum."}
+              </p>
+
+              <figure className="overflow-hidden rounded-md border border-[#1E2420]/15 bg-[#F1EFE8]">
+                <img
+                  src="/images/consultation-legal.jpg"
+                  alt="Legal reference books and neat folders in a calm Pakistani legal aid desk"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </figure>
+            </div>
+
+            <div className="lg:col-span-7 divide-y divide-[#1E2420]/12 border-t border-b border-[#1E2420]/12">
+              {RIGHTS_CATEGORIES.map((cat) => (
+                <div
+                  key={cat.id}
+                  className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1 max-w-xl">
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="text-base font-semibold text-[#14362D]">
+                        {cat.title[language]}
+                      </h3>
+                      {cat.isEmergency && (
+                        <Badge variant="emergency">Priority</Badge>
+                      )}
+                    </div>
+                    <p className="text-sm text-[#525B54]">
+                      {cat.description[language]}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-4 shrink-0 text-xs font-semibold">
+                    <Link
+                      href={`/rights?category=${encodeURIComponent(cat.slug)}`}
+                      className="text-[#14362D] hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>{language === "ur" ? "گائیڈ" : "Guide"}</span>
+                      <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                    </Link>
+                    <Link
+                      href={`/laws?category=${encodeURIComponent(cat.slug)}`}
+                      className="text-[#525B54] hover:text-[#14362D]"
+                    >
+                      {language === "ur" ? "قوانین" : "Laws"}
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </EditorialReveal>
+      </section>
+
+      {/* 4. Practical Services & Situation Playbooks — Asymmetric Split */}
+      <section className="border-t border-b border-[#1E2420]/12 bg-[#F1EFE8]/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+          <EditorialReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5 order-2 lg:order-1">
+                <figure className="overflow-hidden rounded-md border border-[#1E2420]/15 bg-white">
+                  <img
+                    src="/images/citizen-support.jpg"
+                    alt="Quiet Pakistani public-service assistance desk with organized civic booklets"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                </figure>
+              </div>
+
+              <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4D40]">
+                  {language === "ur" ? "عملی عوامی سہولیات" : "Practical Citizen Tools"}
+                </p>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#14362D]">
+                  {language === "ur"
+                    ? "درخواست تیار کریں، دستاویزات چیک کریں، اور درست فورم تلاش کریں"
+                    : "Prepare formal complaints and verify your documents."}
+                </h2>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Link
+                    href="/complaints"
+                    className="rounded-md bg-white border border-[#1E2420]/15 p-5 hover:border-[#14362D] transition-colors space-y-2"
+                  >
+                    <FileText className="w-5 h-5 text-[#14362D]" />
+                    <h3 className="font-semibold text-[#14362D] text-sm">
+                      {language === "ur" ? "اردو / انگریزی درخواست نویس" : "Complaint & Notice Builder"}
+                    </h3>
+                    <p className="text-xs text-[#525B54]">
+                      {language === "ur"
+                        ? "اپنے حقائق کی بنیاد پر قابلِ تدوین اور پرنٹ ایبل درخواست بنائیں۔"
+                        : "Editable Urdu & English drafts separating your facts from statutory headers."}
+                    </p>
+                  </Link>
+
+                  <Link
+                    href="/analyzer"
+                    className="rounded-md bg-white border border-[#1E2420]/15 p-5 hover:border-[#14362D] transition-colors space-y-2"
+                  >
+                    <FileCheck2 className="w-5 h-5 text-[#14362D]" />
+                    <h3 className="font-semibold text-[#14362D] text-sm">
+                      {language === "ur" ? "محفوظ دستاویز تجزیہ کار" : "Private Document Analyzer"}
+                    </h3>
+                    <p className="text-xs text-[#525B54]">
+                      {language === "ur"
+                        ? "نوٹس، معاہدے یا بل محفوظ طریقے سے چیک کریں۔"
+                        : "Inspect notices and contracts with automatic CNIC & phone masking."}
+                    </p>
+                  </Link>
+                </div>
+
+                {/* Highlighted Situation Playbooks */}
+                <div className="pt-2 space-y-2.5">
+                  <p className="text-xs font-semibold text-[#525B54] uppercase tracking-wider">
+                    {language === "ur" ? "عام صورتِ حال کے کتابچے" : "Common Situation Playbooks"}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {SITUATION_GUIDES.slice(0, 4).map((guide) => (
+                      <Link
+                        key={guide.id}
+                        href={`/rights#${guide.slug}`}
+                        className="text-xs font-medium text-[#14362D] bg-white border border-[#1E2420]/12 rounded px-3.5 py-2.5 hover:border-[#14362D] flex items-center justify-between gap-2"
+                      >
+                        <span className="truncate">{guide.title[language]}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </EditorialReveal>
+        </div>
+      </section>
+
+      {/* 5. Official Sources & Immediate Emergency Access */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 space-y-12">
+        <EditorialReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="font-editorial text-2xl font-semibold text-[#14362D]">
+                  {language === "ur"
+                    ? "سرکاری قانونی ذرائع"
+                    : "Verified Official Pakistani Sources"}
+                </h2>
+                <Link
+                  href="/laws"
+                  className="text-xs font-semibold text-[#14362D] hover:underline"
+                >
+                  {language === "ur" ? "تمام قوانین دیکھیں" : "Search Statutes →"}
+                </Link>
+              </div>
+              <p className="text-sm text-[#525B54]">
+                {language === "ur"
+                  ? "تمام قانونی دفعات صرف انسانی تصدیق کے بعد شائع کی جاتی ہیں۔"
+                  : "Every legal reference is reviewed against official Pakistani government codes before publication."}
+              </p>
+
+              <div className="divide-y divide-[#1E2420]/12 border-t border-b border-[#1E2420]/12 bg-white px-4 rounded-md border">
+                {OFFICIAL_LEGAL_SOURCES.map((src) => (
+                  <a
+                    key={src.id}
+                    href={src.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3 flex items-center justify-between gap-3 text-sm hover:text-[#1D4D40]"
+                  >
+                    <span className="font-medium text-[#1E2420]">
+                      {language === "ur" ? src.nameUr : src.nameEn}
+                    </span>
+                    <span className="text-xs text-[#525B54] inline-flex items-center gap-1 shrink-0">
+                      <bdi>{src.domain}</bdi>
+                      <ExternalLink className="w-3 h-3" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Direct Emergency Support Block */}
+            <div className="lg:col-span-5 rounded-md bg-[#14362D] text-[#FAF8F3] p-6 sm:p-8 space-y-5">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#D6B882]">
+                  {language === "ur" ? "فوری ہنگامی رابطے" : "24/7 Emergency Support"}
+                </p>
+                <h2 className="font-editorial text-2xl font-semibold text-white">
+                  {language === "ur"
+                    ? "فوری خطرے میں مدد کے لیے کال کریں"
+                    : "Need immediate protection or emergency help?"}
+                </h2>
+                <p className="text-sm text-[#FAF8F3]/80">
+                  {language === "ur"
+                    ? "جان، آزادی یا گھریلو تحفظ کے فوری خطرے کی صورت میں براہِ راست سرکاری ہیلپ لائن پر کال کریں۔"
+                    : "Do not wait for written applications in an urgent safety crisis."}
                 </p>
               </div>
-              <span className="text-[11px] text-white/90 mt-3 inline-flex items-center gap-1">
-                <PhoneCall className="w-3 h-3" />
-                <span>Open Emergency Help</span>
-              </span>
-            </Link>
+
+              <div className="divide-y divide-[#FAF8F3]/15 border-t border-b border-[#FAF8F3]/15 text-sm">
+                <div className="py-2.5 flex justify-between">
+                  <span>Police Emergency</span>
+                  <strong className="text-[#D6B882] tabular-nums"><bdi>15</bdi></strong>
+                </div>
+                <div className="py-2.5 flex justify-between">
+                  <span>Rescue Ambulance & Fire</span>
+                  <strong className="text-[#D6B882] tabular-nums"><bdi>1122</bdi></strong>
+                </div>
+                <div className="py-2.5 flex justify-between">
+                  <span>Punjab Women Helpline</span>
+                  <strong className="text-[#D6B882] tabular-nums"><bdi>1043</bdi></strong>
+                </div>
+                <div className="py-2.5 flex justify-between">
+                  <span>Ministry of Human Rights</span>
+                  <strong className="text-[#D6B882] tabular-nums"><bdi>1099</bdi></strong>
+                </div>
+              </div>
+
+              <Link
+                href="/emergency"
+                className="inline-flex items-center justify-center gap-2 w-full h-10 rounded bg-[#962626] hover:bg-[#7d1f1f] text-white text-sm font-semibold transition-colors"
+              >
+                <PhoneCall className="w-4 h-4" />
+                <span>{t.emergencyCallNow}</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </EditorialReveal>
       </section>
     </div>
   );

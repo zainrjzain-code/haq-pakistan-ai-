@@ -14,7 +14,6 @@ import {
   HelpCircle,
   Loader2,
   Send,
-  ShieldCheck,
 } from "lucide-react";
 import { Badge, Button, Skeleton } from "@/components/ui/primitives";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -29,7 +28,7 @@ interface ChatTurn {
 }
 
 const PROVINCE_OPTIONS: { code: JurisdictionCode; label: string }[] = [
-  { code: "PK-PB", label: "Punjab (Phase 1 Full Statutory Coverage)" },
+  { code: "PK-PB", label: "Punjab (Federal + Provincial Law)" },
   { code: "PK-ICT", label: "Islamabad Capital Territory (Federal Law)" },
   { code: "PK-SD", label: "Sindh (Federal Law Only in Phase 1)" },
   { code: "PK-KP", label: "Khyber Pakhtunkhwa (Federal Law Only in Phase 1)" },
@@ -159,31 +158,28 @@ function AskHaqWorkspace() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Header & Jurisdiction Context Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#202923]/10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#1E2420]/12">
         <div>
-          <div className="flex items-center gap-2">
-            <Badge variant="verified">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              PII Auto-Redaction Active • Zero-Hallucination Citation Validator
-            </Badge>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#123C32] mt-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4D40]">
+            Guided Citizen Legal Service • Automatic PII Masking Active
+          </p>
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#14362D] mt-1">
             {language === "ur"
-              ? "حق اے آئی — تصدیق شدہ قانونی معاون"
-              : "Ask Haq AI — Guided Citizen Legal Assistant"}
+              ? "حق پاکستان — قانونی رہنمائی سروس"
+              : "Ask Haq — Guided Legal Information"}
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div>
-            <label htmlFor="province-select" className="sr-only">
-              Select Jurisdiction
+            <label htmlFor="province-select" className="block text-[11px] font-medium text-[#525B54] mb-1">
+              Jurisdiction
             </label>
             <select
               id="province-select"
               value={province}
               onChange={(e) => setProvince(e.target.value as JurisdictionCode)}
-              className="h-10 rounded-xl bg-white border border-[#202923]/15 px-3 text-xs font-medium text-[#202923]"
+              className="h-9 rounded border border-[#1E2420]/20 bg-white px-3 text-xs font-medium text-[#1E2420]"
             >
               {PROVINCE_OPTIONS.map((p) => (
                 <option key={p.code} value={p.code}>
@@ -193,16 +189,16 @@ function AskHaqWorkspace() {
             </select>
           </div>
           <div>
-            <label htmlFor="district-input" className="sr-only">
-              City or District
+            <label htmlFor="district-input" className="block text-[11px] font-medium text-[#525B54] mb-1">
+              City / District
             </label>
             <input
               id="district-input"
               type="text"
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
-              placeholder="City / District (e.g. Lahore)"
-              className="h-10 w-40 rounded-xl bg-white border border-[#202923]/15 px-3 text-xs text-[#202923]"
+              placeholder="e.g. Lahore"
+              className="h-9 w-36 rounded border border-[#1E2420]/20 bg-white px-3 text-xs text-[#1E2420]"
             />
           </div>
         </div>
@@ -211,10 +207,10 @@ function AskHaqWorkspace() {
       {toastMsg && (
         <div
           role="status"
-          className="mt-4 rounded-xl bg-[#123C32] text-white px-4 py-3 text-sm font-medium flex items-center justify-between"
+          className="mt-4 rounded border border-[#14362D] bg-[#14362D] text-white px-4 py-2.5 text-sm flex items-center justify-between"
         >
           <span>{toastMsg}</span>
-          <Link href="/dashboard" className="text-[#C9A96E] underline text-xs">
+          <Link href="/dashboard" className="text-[#D6B882] underline text-xs font-semibold">
             Open My Cases
           </Link>
         </div>
@@ -223,32 +219,29 @@ function AskHaqWorkspace() {
       {errorMsg && (
         <div
           role="alert"
-          className="mt-4 rounded-xl bg-[#FEF6F6] border border-[#9E2A2B]/30 text-[#9E2A2B] px-4 py-3 text-sm flex items-center gap-2"
+          className="mt-4 rounded bg-[#FEF6F6] border border-[#962626]/30 text-[#962626] px-4 py-2.5 text-sm flex items-center gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      {/* Split Workspace: Conversation (Left/Start) + 8-Stage Legal Inspector (Right/End) */}
+      {/* Split Workspace: Inquiry Thread (Start) + Verified Statutory Brief (End) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-        {/* Conversation Column */}
-        <div className="lg:col-span-5 flex flex-col rounded-2xl bg-white border border-[#202923]/12 overflow-hidden min-h-[540px]">
-          <div className="p-4 border-b border-[#202923]/8 bg-[#F8F7F2]/60">
-            <p className="text-xs text-[#4C5850]">
+        <div className="lg:col-span-5 flex flex-col rounded-md bg-white border border-[#1E2420]/15 overflow-hidden min-h-[540px]">
+          <div className="px-4 py-3 border-b border-[#1E2420]/10 bg-[#FAF8F3]">
+            <p className="text-xs text-[#525B54]">
               {language === "ur"
                 ? "اپنا مسئلہ اردو، رومن اردو یا انگریزی میں لکھیں۔ شناختی کارڈ اور فون نمبر خودکار طور پر چھپا دیے جاتے ہیں۔"
-                : "Describe your situation in English, Roman Urdu, or Urdu. Switching languages at the top preserves your full session."}
+                : "Write in English, Roman Urdu, or Urdu. CNICs and phone numbers are masked before processing."}
             </p>
           </div>
 
           <div className="flex-1 p-4 space-y-4 overflow-y-auto max-h-[460px]">
             {turns.length === 0 && !loading && (
-              <div className="space-y-3 py-4">
-                <p className="text-sm font-semibold text-[#123C32]">
-                  {language === "ur"
-                    ? "فوری آغاز کے لیے کوئی مثال منتخب کریں:"
-                    : "Select an everyday situation or type your own below:"}
+              <div className="space-y-2.5 py-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#525B54]">
+                  {language === "ur" ? "مثال کے سوالات:" : "Common Citizen Inquiries"}
                 </p>
                 {[
                   "Police station in Lahore is refusing to register my theft FIR",
@@ -261,7 +254,7 @@ function AskHaqWorkspace() {
                     key={sample}
                     type="button"
                     onClick={() => void sendMessage(sample)}
-                    className="w-full text-start text-xs p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EFECE4] border border-[#202923]/10 text-[#202923] transition-colors cursor-pointer"
+                    className="w-full text-start text-xs p-3 rounded border border-[#1E2420]/12 bg-[#FAF8F3] hover:border-[#14362D] text-[#1E2420] transition-colors cursor-pointer"
                   >
                     {sample}
                   </button>
@@ -272,21 +265,21 @@ function AskHaqWorkspace() {
             {turns.map((turn) => (
               <div
                 key={turn.id}
-                className={`rounded-2xl p-3.5 text-sm ${
-                  turn.role === "user"
-                    ? "bg-[#123C32] text-white ms-6"
-                    : "bg-[#F8F7F2] text-[#202923] border border-[#202923]/10 me-4 cursor-pointer"
-                }`}
                 onClick={() => {
                   if (turn.guidance) setActiveGuidance(turn.guidance);
                 }}
+                className={`rounded-md p-3.5 text-sm ${
+                  turn.role === "user"
+                    ? "bg-[#14362D] text-white ms-6"
+                    : "bg-[#FAF8F3] text-[#1E2420] border border-[#1E2420]/12 me-4 cursor-pointer"
+                }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="text-[11px] font-semibold opacity-75">
-                    {turn.role === "user" ? "Citizen" : "Haq Legal Engine"}
+                    {turn.role === "user" ? "Citizen Inquiry" : "Verified Legal Guidance"}
                   </span>
                   {turn.piiRedactedCount ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#1B5545]/15 text-[#123C32] font-medium">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#1D4D40]/15 text-[#14362D] font-medium">
                       {turn.piiRedactedCount} PII masked
                     </span>
                   ) : null}
@@ -296,12 +289,10 @@ function AskHaqWorkspace() {
             ))}
 
             {loading && (
-              <div className="space-y-2 p-3 rounded-2xl bg-[#F8F7F2]">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#1B5545]">
+              <div className="space-y-2 p-3 rounded bg-[#FAF8F3] border border-[#1E2420]/10">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#1D4D40]">
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>
-                    Checking jurisdiction, verified statutes & citation validity...
-                  </span>
+                  <span>Reviewing jurisdiction & verified statutory records...</span>
                 </div>
                 <Skeleton className="h-4 w-3/4" />
                 <Skeleton className="h-4 w-1/2" />
@@ -314,7 +305,7 @@ function AskHaqWorkspace() {
               e.preventDefault();
               void sendMessage(input);
             }}
-            className="p-3 border-t border-[#202923]/10 bg-white flex items-end gap-2"
+            className="p-3 border-t border-[#1E2420]/12 bg-white flex items-end gap-2"
           >
             <label htmlFor="ask-haq-textarea" className="sr-only">
               Your legal or citizen-rights question
@@ -329,7 +320,7 @@ function AskHaqWorkspace() {
                   ? "اپنا مسئلہ یہاں لکھیں..."
                   : "Describe what happened, which city, and any written proof..."
               }
-              className="flex-1 resize-none rounded-xl border border-[#202923]/15 bg-[#F8F7F2] px-3 py-2 text-sm text-[#202923] focus:outline-none focus:border-[#123C32]"
+              className="flex-1 resize-none rounded border border-[#1E2420]/20 bg-[#FAF8F3] px-3 py-2 text-sm text-[#1E2420] focus:outline-none focus:border-[#14362D]"
             />
             <Button
               type="submit"
@@ -341,22 +332,20 @@ function AskHaqWorkspace() {
           </form>
         </div>
 
-        {/* 8-Stage Grounded Resolution & Citations Inspector */}
-        <div className="lg:col-span-7 rounded-2xl bg-white border border-[#202923]/12 p-5 sm:p-7">
+        {/* Legal Brief & Citations Pane */}
+        <div className="lg:col-span-7 rounded-md bg-white border border-[#1E2420]/15 p-5 sm:p-7">
           {!activeGuidance && !loading ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-16 px-4 space-y-3">
-              <span className="w-12 h-12 rounded-2xl bg-[#123C32]/10 text-[#123C32] flex items-center justify-center">
-                <HelpCircle className="w-6 h-6" />
-              </span>
-              <h2 className="text-lg font-bold text-[#123C32]">
+              <HelpCircle className="w-8 h-8 text-[#14362D]/50" />
+              <h2 className="font-editorial text-xl font-semibold text-[#14362D]">
                 {language === "ur"
-                  ? "تصدیق شدہ قانونی تجزیہ اور عملی اقدامات یہاں ظاہر ہوں گے"
-                  : "Structured Verified Law, Rights & Action Plan"}
+                  ? "تصدیق شدہ قانونی خلاصہ اور عملی مراحل یہاں ظاہر ہوں گے"
+                  : "Verified Law, Rights & Procedural Brief"}
               </h2>
-              <p className="text-sm text-[#4C5850] max-w-md">
+              <p className="text-sm text-[#525B54] max-w-md">
                 {language === "ur"
-                  ? "جب آپ اپنا مسئلہ بیان کریں گے تو متعلقہ قانون کی دفعہ، آپ کے حقوق، سرکاری ادارہ، ہیلپ لائن اور تحریری درخواست کا بٹن یہاں کھل جائے گا۔"
-                  : "Submit your situation on the left to view verified statutory citations, jurisdiction checks, step-by-step actions, and one-click complaint drafting."}
+                  ? "اپنا مسئلہ بیان کریں تاکہ متعلقہ قانون، سرکاری ادارہ اور درخواست کا طریقہ یہاں دکھایا جا سکے۔"
+                  : "Submit your inquiry to inspect applicable verified statutes, your rights, the competent authority, and next steps."}
               </p>
             </div>
           ) : loading && !activeGuidance ? (
@@ -367,8 +356,7 @@ function AskHaqWorkspace() {
             </div>
           ) : activeGuidance ? (
             <div className="space-y-6">
-              {/* Epistemic Tier & Jurisdiction Header */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#202923]/10">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1E2420]/12">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
                     variant={
@@ -379,10 +367,10 @@ function AskHaqWorkspace() {
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {activeGuidance.epistemicTier === "verified"
-                      ? "Verified Legal Information"
+                      ? "Verified Statutory Record"
                       : activeGuidance.epistemicTier === "clarification"
-                        ? "Clarification Needed First"
-                        : "Limitation / Unverified Scope Disclosed"}
+                        ? "Clarification Needed"
+                        : "Scope Limitation Disclosed"}
                   </Badge>
                   <Badge variant="punjab">
                     Jurisdiction: {activeGuidance.detectedJurisdiction}
@@ -402,7 +390,7 @@ function AskHaqWorkspace() {
                   {activeGuidance.recommendedComplaintTemplate && (
                     <Link
                       href={`/complaints?template=${activeGuidance.recommendedComplaintTemplate}`}
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#123C32] text-white text-xs font-semibold hover:bg-[#1B5545]"
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-[#14362D] text-white text-xs font-semibold hover:bg-[#1D4D40]"
                     >
                       <FileSignature className="w-3.5 h-3.5" />
                       <span>
@@ -414,26 +402,23 @@ function AskHaqWorkspace() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-[#123C32]">
+                <h2 className="font-editorial text-xl font-semibold text-[#14362D]">
                   {activeGuidance.problemSummary}
                 </h2>
                 {activeGuidance.unverifiedLimitationsNotice && (
-                  <p className="mt-2 rounded-xl bg-[#FEF6EC] border border-[#9A5B13]/25 p-3 text-xs text-[#9A5B13]">
-                    <strong>Transparency Notice:</strong>{" "}
+                  <p className="mt-2 rounded bg-[#FEF7EC] border border-[#8F5310]/25 p-3 text-xs text-[#8F5310]">
+                    <strong>Limitation Notice:</strong>{" "}
                     {activeGuidance.unverifiedLimitationsNotice}
                   </p>
                 )}
               </div>
 
-              {/* Stage 2: Clarification Questions */}
               {activeGuidance.clarificationQuestions.length > 0 && (
-                <div className="rounded-xl bg-[#F8F7F2] border border-[#202923]/10 p-4">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1B5545] mb-2">
-                    {language === "ur"
-                      ? "اہم وضاحتی نکات (تصدیق کر لیں)"
-                      : "Key Clarification Facts to Confirm"}
+                <div className="rounded bg-[#FAF8F3] border border-[#1E2420]/12 p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1D4D40] mb-2">
+                    {language === "ur" ? "اہم وضاحتی نکات" : "Facts to Confirm"}
                   </h3>
-                  <ul className="list-disc ps-5 space-y-1 text-sm text-[#202923]">
+                  <ul className="list-disc ps-5 space-y-1 text-sm text-[#1E2420]">
                     {activeGuidance.clarificationQuestions.map((q) => (
                       <li key={q}>{q}</li>
                     ))}
@@ -441,15 +426,12 @@ function AskHaqWorkspace() {
                 </div>
               )}
 
-              {/* Stage 3 & 4: Verified Law & Citizen Rights */}
               {activeGuidance.verifiedLawExplanation && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-bold text-[#123C32]">
-                    {language === "ur"
-                      ? "متعلقہ تصدیق شدہ قانون"
-                      : "Applicable Verified Law"}
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#525B54]">
+                    {language === "ur" ? "متعلقہ تصدیق شدہ قانون" : "Applicable Law"}
                   </h3>
-                  <p className="text-sm text-[#202923] whitespace-pre-line leading-relaxed bg-[#F8F7F2] p-4 rounded-xl border border-[#1B5545]/20">
+                  <p className="text-sm text-[#1E2420] whitespace-pre-line leading-relaxed bg-[#FAF8F3] p-4 rounded border border-[#1D4D40]/20">
                     {activeGuidance.verifiedLawExplanation}
                   </p>
                 </div>
@@ -457,16 +439,16 @@ function AskHaqWorkspace() {
 
               {activeGuidance.citizenRights.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-bold text-[#123C32]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#525B54]">
                     {language === "ur" ? "آپ کے قانونی حقوق" : "Your Statutory Rights"}
                   </h3>
                   <ul className="space-y-2">
                     {activeGuidance.citizenRights.map((right) => (
                       <li
                         key={right}
-                        className="flex items-start gap-2.5 text-sm text-[#202923]"
+                        className="flex items-start gap-2 text-sm text-[#1E2420]"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#1B5545] shrink-0 mt-1" />
+                        <CheckCircle2 className="w-4 h-4 text-[#1D4D40] shrink-0 mt-1" />
                         <span>{right}</span>
                       </li>
                     ))}
@@ -474,22 +456,16 @@ function AskHaqWorkspace() {
                 </div>
               )}
 
-              {/* Stage 5: Action Plan */}
               {activeGuidance.actionPlanSteps.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-bold text-[#123C32]">
-                    {language === "ur"
-                      ? "عملی قانونی اقدامات (مرحلہ وار)"
-                      : "Practical Step-by-Step Action Plan"}
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#525B54]">
+                    {language === "ur" ? "عملی اقدامات" : "Recommended Next Steps"}
                   </h3>
-                  <ol className="space-y-2">
+                  <ol className="divide-y divide-[#1E2420]/10 border border-[#1E2420]/12 rounded bg-[#FAF8F3]">
                     {activeGuidance.actionPlanSteps.map((step, i) => (
-                      <li
-                        key={step}
-                        className="flex items-start gap-3 rounded-xl bg-[#F8F7F2] p-3 text-sm"
-                      >
-                        <span className="w-6 h-6 rounded-full bg-[#123C32] text-[#C9A96E] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
-                          {i + 1}
+                      <li key={step} className="flex items-start gap-3 p-3 text-sm">
+                        <span className="font-bold text-[#14362D] tabular-nums shrink-0">
+                          {String(i + 1).padStart(2, "0")}.
                         </span>
                         <span>{step}</span>
                       </li>
@@ -498,44 +474,40 @@ function AskHaqWorkspace() {
                 </div>
               )}
 
-              {/* Stage 6 & 8: Competent Authority & Escalation */}
               {activeGuidance.recommendedAuthority && (
-                <div className="rounded-xl bg-[#123C32] text-[#F8F7F2] p-4 space-y-2">
+                <div className="rounded bg-[#14362D] text-[#FAF8F3] p-4 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#C9A96E] inline-flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[#D6B882] inline-flex items-center gap-1.5">
                       <Building2 className="w-4 h-4" />
-                      Competent Government Authority
+                      Competent Authority
                     </span>
                     {activeGuidance.recommendedAuthority.helpline && (
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#C9A96E] text-[#123C32]">
-                        Helpline:{" "}
-                        <bdi>{activeGuidance.recommendedAuthority.helpline}</bdi>
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-[#B08D57] text-[#14362D]">
+                        Helpline: <bdi>{activeGuidance.recommendedAuthority.helpline}</bdi>
                       </span>
                     )}
                   </div>
-                  <p className="font-bold text-white">
+                  <p className="font-semibold text-white">
                     {activeGuidance.recommendedAuthority.name}
                   </p>
                   {activeGuidance.escalationPath && (
-                    <p className="text-xs text-[#F8F7F2]/85 pt-1 border-t border-[#F8F7F2]/15">
-                      <strong>Escalation Forum:</strong>{" "}
-                      {activeGuidance.escalationPath}
+                    <p className="text-xs text-[#FAF8F3]/85 pt-1 border-t border-[#FAF8F3]/15">
+                      <strong>Escalation:</strong> {activeGuidance.escalationPath}
                     </p>
                   )}
                 </div>
               )}
 
-              {/* Verified Statutory Citations */}
               {activeGuidance.citations.length > 0 && (
-                <div className="space-y-2.5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#4C5850]">
+                <div className="space-y-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#525B54]">
                     Verified Official Citations ({activeGuidance.citations.length})
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activeGuidance.citations.map((cite) => (
                       <div
                         key={cite.sectionId}
-                        className="rounded-xl border border-[#C9A96E]/45 bg-[#F8F7F2]/70 p-3.5 text-xs space-y-1.5"
+                        className="rounded border border-[#1E2420]/15 bg-[#FAF8F3] p-3.5 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <Badge
@@ -551,28 +523,27 @@ function AskHaqWorkspace() {
                             href={cite.officialSourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-[#123C32] hover:underline inline-flex items-center gap-1"
+                            className="font-semibold text-[#14362D] hover:underline inline-flex items-center gap-1"
                           >
-                            <span>Official Source</span>
+                            <span>Source</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
-                        <p className="font-bold text-[#123C32]">
+                        <p className="font-bold text-[#14362D]">
                           {cite.lawTitle} — <bdi>{cite.sectionNumber}</bdi>
                         </p>
-                        <p className="text-[#4C5850]">{cite.plainSummary}</p>
+                        <p className="text-[#525B54]">{cite.plainSummary}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Legal Disclaimer & Report Incorrect Info */}
-              <div className="pt-4 border-t border-[#202923]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#4C5850]">
+              <div className="pt-4 border-t border-[#1E2420]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#525B54]">
                 <p>{activeGuidance.disclaimer}</p>
                 <Link
                   href="/feedback?target=ai_message"
-                  className="shrink-0 inline-flex items-center gap-1 font-semibold text-[#123C32] hover:underline"
+                  className="shrink-0 inline-flex items-center gap-1 font-semibold text-[#14362D] hover:underline"
                 >
                   <Flag className="w-3.5 h-3.5" />
                   <span>Report Issue</span>

@@ -85,15 +85,15 @@ export default function AuthPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="rounded-3xl bg-white border border-[#202923]/12 p-7 shadow-xs space-y-6">
+      <div className="rounded-md bg-white border border-[#1E2420]/12 p-7 shadow-xs space-y-6">
         <div className="space-y-2 text-center">
           <div className="flex justify-center">
             <HaqShieldLogo size="md" />
           </div>
-          <h1 className="text-xl font-bold text-[#123C32] pt-2">
+          <h1 className="text-xl font-bold text-[#14362D] pt-2">
             Citizen & Legal Reviewer Account
           </h1>
-          <p className="text-xs text-[#4C5850]">
+          <p className="text-xs text-[#525B54]">
             Basic legal guidance works without registration. Sign in to sync saved cases across devices or access authorized reviewer workflows.
           </p>
         </div>
@@ -101,9 +101,9 @@ export default function AuthPage() {
         {statusMsg && (
           <div
             role="status"
-            className="rounded-xl bg-[#123C32] text-white p-3 text-xs flex items-center gap-2"
+            className="rounded bg-[#14362D] text-white p-3 text-xs flex items-center gap-2"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#C9A96E] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#B08D57] shrink-0" />
             <span>{statusMsg}</span>
           </div>
         )}
@@ -111,7 +111,7 @@ export default function AuthPage() {
         {errorMsg && (
           <div
             role="alert"
-            className="rounded-xl bg-[#FEF6F6] border border-[#9E2A2B]/30 text-[#9E2A2B] p-3 text-xs flex items-center gap-2"
+            className="rounded bg-[#FEF6F6] border border-[#962626]/30 text-[#962626] p-3 text-xs flex items-center gap-2"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
@@ -120,14 +120,14 @@ export default function AuthPage() {
 
         {currentUserEmail ? (
           <div className="space-y-4 text-center">
-            <div className="rounded-xl bg-[#F8F7F2] p-4 text-xs space-y-1">
-              <p className="text-[#4C5850]">Authenticated Session</p>
-              <p className="font-bold text-[#123C32] text-sm">{currentUserEmail}</p>
+            <div className="rounded bg-[#FAF8F3] p-4 text-xs space-y-1">
+              <p className="text-[#525B54]">Authenticated Session</p>
+              <p className="font-bold text-[#14362D] text-sm">{currentUserEmail}</p>
             </div>
             <div className="flex flex-col gap-2">
               <Link
                 href="/dashboard"
-                className="h-10 rounded-xl bg-[#123C32] text-white text-xs font-semibold flex items-center justify-center"
+                className="h-10 rounded bg-[#14362D] text-white text-xs font-semibold flex items-center justify-center"
               >
                 Go to My Saved Cases & Privacy Controls
               </Link>
@@ -144,12 +144,12 @@ export default function AuthPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F8F7F2] p-1">
+            <div className="grid grid-cols-2 gap-1 rounded bg-[#FAF8F3] p-1">
               <button
                 type="button"
                 onClick={() => setMode("signin")}
                 className={`py-2 rounded-lg text-xs font-semibold cursor-pointer ${
-                  mode === "signin" ? "bg-[#123C32] text-white" : "text-[#202923]"
+                  mode === "signin" ? "bg-[#14362D] text-white" : "text-[#1E2420]"
                 }`}
               >
                 Sign In
@@ -158,7 +158,7 @@ export default function AuthPage() {
                 type="button"
                 onClick={() => setMode("signup")}
                 className={`py-2 rounded-lg text-xs font-semibold cursor-pointer ${
-                  mode === "signup" ? "bg-[#123C32] text-white" : "text-[#202923]"
+                  mode === "signup" ? "bg-[#14362D] text-white" : "text-[#1E2420]"
                 }`}
               >
                 Create Account
@@ -177,7 +177,7 @@ export default function AuthPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="citizen@example.com"
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
 
@@ -193,7 +193,7 @@ export default function AuthPage() {
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-10 rounded-xl bg-[#F8F7F2] border border-[#202923]/15 px-3 text-xs"
+                className="w-full h-10 rounded bg-[#FAF8F3] border border-[#1E2420]/15 px-3 text-xs"
               />
             </div>
 
